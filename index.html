@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <script>
   /* ===== ตั้งค่าการเชื่อมต่อ: วาง URL ของ Apps Script (ที่ลงท้ายด้วย /exec) ไว้ระหว่างเครื่องหมาย ' ' ด้านล่าง ===== */
-  window.PEA_API_URL = 'https://script.google.com/macros/s/AKfycbyPRVkqFJy6dbBRC_Z_pRrdufVAiti7i0Nvs-0uFMdm5rWTLtHUz0Q9LYv4fgB9fS0XLg/exec';
+  window.PEA_API_URL = '';
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ไฟฟ้าเพื่อชีวิต | กฟภ. สาขาบางสะพาน</title>
@@ -809,6 +809,69 @@ ol.restore .cd.bad{color:var(--p4)}
 
 .pub-tiles>.tile:nth-child(4):last-child{grid-column:1/-1}
 
+/* =================== v2.1: ผลลัพธ์และการขยายผล =================== */
+.imp{display:flex;flex-direction:column;gap:18px}
+.imp-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.imp-bar .seg{flex:0 1 auto;max-width:100%;overflow-x:auto}
+.imp .banner{margin:0}
+.imp-hero{background:var(--plum);color:#fff;border-radius:var(--r-xl);padding:22px 26px 18px}
+.imp-hero-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:16px}
+.imp-hero-h h2{font-size:19px;margin:0;flex:1 1 260px;color:#fff}
+.imp-hero-h span{color:#D9C9E6;font-size:14.5px}
+.imp-kpis{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:12px}
+.imp-kpi{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.07);min-width:0}
+.imp-kpi>b{font-size:40px;line-height:1.05;font-weight:700;letter-spacing:-.01em}
+.imp-kpi>b small{font-size:22px;font-weight:600;margin-left:2px}
+.imp-kpi .lbl{font-size:15px;font-weight:600;line-height:1.4;color:#fff}
+.imp-kpi .sub{font-size:13px;line-height:1.45;color:#C9B5DA}
+.imp-kpi.lead{background:var(--amber);color:var(--plum)}
+.imp-kpi.lead>b{font-size:54px}
+.imp-kpi.lead .lbl{color:var(--plum)}
+.imp-kpi.lead .sub{color:#5B3A12}
+.imp-kpi .na{opacity:.55}
+.imp-note{margin:14px 0 0;font-size:13px;color:#BFA9D1}
+.imp-tbl th.r,.imp-tbl td.r,.ex-tbl th.r,.ex-tbl td.r{text-align:right}
+.imp-tbl th.w-bar{width:36%}
+.imp-tbl td .mbar{display:inline-block;vertical-align:middle;width:calc(100% - 64px);height:10px;border-radius:999px;background:#ECE9F1;overflow:hidden;margin-right:10px}
+.imp-tbl td .mbar i{display:block;height:100%;background:var(--purple);border-radius:999px}
+.imp-tbl td.hit{color:var(--p4);font-weight:700}
+.imp-tbl td.z{color:var(--ink-3)}
+.imp-tbl tfoot td{font-weight:700;border-top:2px solid var(--line-2);background:var(--surface-2)}
+.nowrap{white-space:nowrap}
+.imp-big{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.imp-big>b{font-size:44px;line-height:1;font-weight:700;color:var(--plum)}
+.imp-big span{font-weight:600;line-height:1.45}
+.imp-big small{font-weight:400;color:var(--ink-2);font-size:13.5px}
+.q-rows{display:flex;flex-direction:column}
+.q-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(80px,1fr) 48px 64px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.q-row:first-child{border-top:0}
+.q-row b{text-align:right}
+.q-row small{color:var(--ink-3);font-size:12.5px;text-align:right}
+.q-bar{height:10px;border-radius:999px;background:#ECE9F1;overflow:hidden}
+.q-bar i{display:block;height:100%;border-radius:999px;background:var(--ink-3)}
+.q-bar i.good{background:var(--ok)} .q-bar i.mid{background:var(--amber)} .q-bar i.low{background:var(--p4)}
+.imp-sum{margin:0 0 12px}
+.ex-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.ex-sum div{border-left:3px solid var(--purple-100);padding:2px 12px}
+.ex-sum b{display:block;font-size:26px;line-height:1.25;color:var(--plum)}
+.ex-sum small{color:var(--ink-2);font-size:13.5px}
+.ex-tbl td{vertical-align:top}
+.ex-detail{min-width:220px;font-size:14.5px}
+@media (max-width:1179px){
+  .imp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:819px){
+  .imp-hero{padding:18px 16px 14px}
+  .imp-kpi>b{font-size:32px} .imp-kpi.lead>b{font-size:42px}
+  .imp-kpis{grid-template-columns:minmax(0,1fr)}
+  .ex-sum{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+  .q-row{grid-template-columns:minmax(0,1fr) 70px 44px;font-size:14.5px}
+  .q-row small{display:none}
+  .imp-tbl th.w-bar{width:auto}
+  .imp-tbl td .mbar{display:none}
+}
+.ex-tbl td:nth-child(2){min-width:170px}
+
 </style>
 </head>
 <body>
@@ -829,7 +892,7 @@ ol.restore .cd.bad{color:var(--p4)}
    --------------------------------------------------------------------- */
 const CONFIG = {
   API_URL: String(window.PEA_API_URL || '').trim(), // ตั้งค่าที่บรรทัดบนสุดของไฟล์ index.html
-  VERSION: '2.0.0'
+  VERSION: '2.1.0'
 };
 
 const DEFAULT_SETTINGS = {
@@ -852,6 +915,7 @@ const DEFAULT_SETTINGS = {
   arrearsLimit: 3,        // ค้างชำระครบกี่เดือนจึงเข้าเกณฑ์พิจารณายกเลิกสิทธิ์ (เกณฑ์ กฟภ. = 3 เดือน)
   emergencyPhone: '1669',
   publicEnabled: true,
+  alertEmails: '',       // อีเมลผู้รับสรุปงานอัตโนมัติ (ใช้เมื่อเพิ่ม Automation.gs)
   mapCenter: [11.2128, 99.5103],
   mapZoom: 11
 };
@@ -874,6 +938,9 @@ const NOTIFY = ['รอแจ้ง', 'แจ้งแล้ว', 'ติดต�
 const METHODS = ['โทรศัพท์', 'เข้าพบที่บ้าน', 'LINE', 'SMS', 'อื่นๆ'];
 const OUTAGE_STATUS = ['วางแผน', 'เสร็จสิ้น', 'ยกเลิก'];
 const REQUEST_TYPES = ['ลงทะเบียนใหม่', 'ต่ออายุสิทธิ์', 'แจ้งยกเลิก'];
+// บันทึกการขยายผล (หลักฐานเกณฑ์ด้านนวัตกรรม: ใช้จริง ขยายผล มีหน่วยงานมาศึกษาดูงาน)
+const EXP_ORG_TYPES = ['สาขา กฟภ.', 'หน่วยงาน กฟภ. ระดับเขต/ส่วนกลาง', 'หน่วยงานสาธารณสุข', 'องค์กรปกครองส่วนท้องถิ่น', 'หน่วยงานอื่น'];
+const EXP_ACTIVITIES = ['ศึกษาดูงาน', 'นำระบบไปใช้', 'ร่วมเครือข่ายข้อมูล', 'ถ่ายทอด/ฝึกอบรม', 'นำเสนอผลงาน/ประกวด'];
 
 /* ---------------- DOM helpers ---------------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -1148,6 +1215,10 @@ const ICONS = {
   timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/>',
   hospital: '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M12 9v6M9 12h6"/>',
   heart: '<path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.8 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.4 0 5.6 3.3 4.4 6.7C19.5 15.4 12 20 12 20z"/>',
+  trend: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  award: '<circle cx="12" cy="9" r="6"/><path d="M8.5 13.6 7 22l5-3 5 3-1.5-8.4"/>',
   file: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>'
 };
 function icon(name, cls = '') {
@@ -1250,6 +1321,47 @@ const Api = {
 };
 
 /* ---------------------------------------------------------------------
+   สถิติการตรวจก่อนงดจ่ายไฟ (ตรรกะเดียวกับ getStats_ ใน Code.gs)
+   --------------------------------------------------------------------- */
+const STAT_KEYS = ['checks', 'stop', 'hold', 'info', 'verify', 'batches'];
+function cleanStats(o) {
+  if (!o || typeof o !== 'object') return '';
+  const out = {};
+  STAT_KEYS.forEach(k => { const n = Math.floor(Number(o[k])); if (n > 0 && n < 1e6) out[k] = n; });
+  return Object.keys(out).length ? JSON.stringify(out) : '';
+}
+function legacyStats(action, detail) {
+  if (action === 'ตรวจ CA ก่อนงดจ่ายไฟ') {
+    const r = String(detail).split('→')[1] || '';
+    if (/จนกว่า|ระงับ/.test(r)) return { checks: 1, hold: 1 };
+    if (/ห้ามงดจ่ายไฟ/.test(r)) return { checks: 1, stop: 1 };
+    if (/มีประวัติ/.test(r)) return { checks: 1, info: 1 };
+    return { checks: 1, verify: 1 };
+  }
+  if (action === 'ตรวจรายการงดจ่ายไฟ') {
+    const m = String(detail).match(/(\d+) ราย ห้ามงดจ่าย (\d+) ต้องพิจารณา (\d+)/);
+    if (m) return { checks: +m[1], stop: +m[2], hold: +m[3], batches: 1 };
+  }
+  return null;
+}
+function statsFromLogs(logs) {
+  const months = {};
+  let since = '';
+  (logs || []).forEach(l => {
+    const m = String(l.time || '').slice(0, 7);
+    if (!/^\d{4}-\d{2}$/.test(m)) return;
+    if (!since || m < since) since = m;
+    let st = null;
+    if (String(l.stats || '').charAt(0) === '{') { try { st = JSON.parse(l.stats); } catch (e) { st = null; } }
+    if (!st) st = legacyStats(l.action, l.detail || '');
+    if (!st) return;
+    const b = months[m] || (months[m] = { checks: 0, stop: 0, hold: 0, info: 0, verify: 0, batches: 0 });
+    STAT_KEYS.forEach(k => { b[k] += Number(st[k]) || 0; });
+  });
+  return { months, since };
+}
+
+/* ---------------------------------------------------------------------
    Local backend (โหมดทดลอง) — ทำงานเหมือน Code.gs แต่เก็บข้อมูลใน localStorage
    --------------------------------------------------------------------- */
 const Local = {
@@ -1272,9 +1384,9 @@ const Local = {
       let h = 0; for (let i = 0; i < text.length; i++) { h = ((h << 5) - h + text.charCodeAt(i)) | 0; } return 'x' + h;
     }
   },
-  log(user, action, detail) {
+  log(user, action, detail, stats) {
     const db = this.load();
-    db.logs.push({ time: nowStr(), user, action, detail: detail || '' });
+    db.logs.push({ time: nowStr(), user, action, detail: detail || '', stats: stats || '' });
     if (db.logs.length > 500) db.logs = db.logs.slice(-500);
   },
   pub(u) { return { username: u.username, name: u.name, role: u.role, active: u.active !== false, mustChange: !!u.mustChange, createdAt: u.createdAt || '' }; },
@@ -1288,9 +1400,9 @@ const Local = {
     return u ? { username: u.username, name: u.name, role: u.role } : null;
   },
   PERMS: {
-    ping: 0, login: 0, publicInfo: 0, publicRegister: 0, logout: 1, bootstrap: 1, changePassword: 1, logEvent: 1,
-    savePatient: 2, saveOutage: 2, saveNotification: 2, resolveRequest: 2,
-    deletePatient: 3, bulkSavePatients: 3, deleteOutage: 3, saveSettings: 3, getConfig: 3, setSheet: 3,
+    ping: 0, login: 0, publicInfo: 0, publicRegister: 0, logout: 1, bootstrap: 1, changePassword: 1, logEvent: 1, getStats: 1,
+    savePatient: 2, saveOutage: 2, saveNotification: 2, resolveRequest: 2, saveExpansion: 2,
+    deletePatient: 3, bulkSavePatients: 3, deleteOutage: 3, deleteExpansion: 3, saveSettings: 3, getConfig: 3, setSheet: 3,
     listUsers: 3, saveUser: 3, deleteUser: 3, getLogs: 3, resetDemo: 3
   },
   async handle(req) {
@@ -1331,7 +1443,7 @@ const Local = {
       const u = db.users.find(x => x.username === s.username);
       return this.ok({
         user: this.pub(u), settings: db.settings || {}, patients: db.patients, outages: db.outages,
-        notifications: db.notifications, requests: db.requests || [], sheet: null, needsSheet: false, demo: true
+        notifications: db.notifications, requests: db.requests || [], expansion: db.expansion || [], sheet: null, needsSheet: false, demo: true
       });
     },
     async changePassword(req, s, db) {
@@ -1410,7 +1522,7 @@ const Local = {
       return this.ok(r);
     },
     saveSettings(req, s, db) { db.settings = req.settings || {}; this.log(s.username, 'บันทึกการตั้งค่า', ''); return this.ok(db.settings); },
-    getConfig() { return this.ok({ version: CONFIG.VERSION, demo: true, sheetId: '', sheetUrl: '', sheetName: '' }); },
+    getConfig() { return this.ok({ version: CONFIG.VERSION, demo: true, sheetId: '', sheetUrl: '', sheetName: '', automation: null }); },
     setSheet() { return this.fail('โหมดทดลองยังไม่ได้เชื่อมต่อ Apps Script — ใส่ URL ของ Apps Script ด้านบนก่อน'); },
     listUsers(req, s, db) { return this.ok(db.users.map(u => this.pub(u))); },
     async saveUser(req, s, db) {
@@ -1447,7 +1559,30 @@ const Local = {
       return this.ok(db.users.map(x => this.pub(x)));
     },
     getLogs(req, s, db) { return this.ok(db.logs.slice(-300).reverse()); },
-    logEvent(req, s) { this.log(s.username, String(req.what || 'ตรวจสอบ').slice(0, 80), String(req.detail || '').slice(0, 500)); return this.ok(true); },
+    logEvent(req, s) { this.log(s.username, String(req.what || 'ตรวจสอบ').slice(0, 80), String(req.detail || '').slice(0, 500), cleanStats(req.stats)); return this.ok(true); },
+    getStats(req, s, db) { return this.ok(statsFromLogs(db.logs)); },
+    saveExpansion(req, s, db) {
+      const e = {};
+      ['id', 'date', 'org', 'orgType', 'activity', 'people', 'detail', 'link'].forEach(k => { e[k] = String((req.record || {})[k] || '').trim().slice(0, k === 'detail' ? 1000 : k === 'link' ? 500 : 200); });
+      if (!e.org) return this.fail('กรุณากรอกชื่อหน่วยงาน');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date)) return this.fail('กรุณาระบุวันที่');
+      if (e.link && !/^https?:\/\//i.test(e.link)) return this.fail('ลิงก์หลักฐานต้องขึ้นต้นด้วย http:// หรือ https://');
+      db.expansion = db.expansion || [];
+      e.updatedAt = nowStr();
+      const i = e.id ? db.expansion.findIndex(x => x.id === e.id) : -1;
+      if (i >= 0) { db.expansion[i] = Object.assign({}, db.expansion[i], e); this.log(s.username, 'แก้ไขบันทึกการขยายผล', e.org); return this.ok(db.expansion[i]); }
+      e.id = e.id || uid('X'); e.createdAt = e.updatedAt; e.createdBy = s.username;
+      db.expansion.push(e);
+      this.log(s.username, 'บันทึกการขยายผล', e.org + (e.activity ? ' (' + e.activity + ')' : ''));
+      return this.ok(e);
+    },
+    deleteExpansion(req, s, db) {
+      const e = (db.expansion || []).find(x => x.id === req.id);
+      if (!e) return this.fail('ไม่พบบันทึก (อาจถูกลบไปแล้ว)');
+      db.expansion = db.expansion.filter(x => x.id !== req.id);
+      this.log(s.username, 'ลบบันทึกการขยายผล', e.org);
+      return this.ok(true);
+    },
     publicInfo(req, s, db) {
       const st = db.settings || {};
       const t = ymd();
@@ -1538,7 +1673,7 @@ const Local = {
         hospital: 'รพ.สต.' + tambon,
         registeredAt: i % 6 === 2 ? '' : (i % 9 === 5 ? (new Date().getFullYear() - 1) + '-02-10' : new Date().getFullYear() + '-01-' + pad2(5 + (i % 20))),
         certDate: i % 6 === 2 ? '' : new Date().getFullYear() + '-01-0' + (1 + (i % 4)),
-        source: 'นำเข้า Excel',
+        source: i === 12 ? 'ลงทะเบียนหน้างาน' : i === 20 ? 'คำขอออนไลน์ R-ตัวอย่าง' : 'นำเข้า Excel',
         status: i === 30 ? 'ย้ายออก' : 'ใช้งาน',
         note: i % 7 === 0 ? 'ผู้ป่วยติดเตียง ควรโทรแจ้งผู้ดูแลก่อน' : '',
         createdAt: stamp, updatedAt: stamp, updatedBy: 'admin'
@@ -1546,6 +1681,10 @@ const Local = {
     }
     const d1 = new Date(); d1.setDate(d1.getDate() + 3);
     const d2 = new Date(); d2.setDate(d2.getDate() - 12);
+    const d3 = new Date(); d3.setDate(d3.getDate() - 25);
+    const d4 = new Date(); d4.setDate(d4.getDate() - 47);
+    const at = (d, off, hm) => { const x = new Date(d); x.setDate(x.getDate() + off); return ymd(x) + ' ' + hm; };
+    const onFeeder = (f) => patients.filter(p => p.feeder === f && p.status === 'ใช้งาน');
     const outages = [
       {
         id: 'ODEMO1', type: 'วางแผน', title: 'ปรับปรุงระบบจำหน่าย เปลี่ยนเสาและพาดสายใหม่', date: ymd(d1), startTime: '08:30', endTime: '16:00',
@@ -1556,7 +1695,20 @@ const Local = {
       {
         id: 'ODEMO2', type: 'วางแผน', title: 'ตัดต้นไม้ใกล้แนวสาย ฟีดเดอร์ BSA02', date: ymd(d2), startTime: '09:00', endTime: '12:00',
         area: JSON.stringify({ areas: [], feeders: ['BSA02'], transformers: [] }),
-        areaText: 'ฟีดเดอร์ BSA02', reason: '', status: 'เสร็จสิ้น', createdBy: 'admin', createdAt: stamp, updatedAt: stamp
+        areaText: 'ฟีดเดอร์ BSA02', reason: '', status: 'เสร็จสิ้น', createdBy: 'admin', createdAt: stamp, updatedAt: stamp,
+        decision: JSON.stringify({ approvedBy: 'admin', approvedAt: at(d2, -6, '15:20:00'), verdict: 'green', title: 'ดับไฟได้ แจ้งผู้ป่วยล่วงหน้าตามปกติ', need: 0, affected: onFeeder('BSA02').length, reason: '' })
+      },
+      {
+        id: 'ODEMO3', type: 'ฉุกเฉิน', title: 'ไฟดับจากกิ่งไม้ล้มทับสายช่วงพายุ', date: ymd(d3), startTime: '', endTime: '',
+        area: JSON.stringify({ areas: [{ tambon: 'ทองมงคล', moos: [] }], feeders: [], transformers: [] }),
+        areaText: 'ต.ทองมงคล (ทุกหมู่)', reason: 'พายุฝน', status: 'เสร็จสิ้น', startAt: at(d3, 0, '14:10:00'), restoredAt: at(d3, 0, '15:24:00'),
+        createdBy: 'staff', createdAt: stamp, updatedAt: stamp
+      },
+      {
+        id: 'ODEMO4', type: 'วางแผน', title: 'บำรุงรักษาอุปกรณ์ตัดตอน ฟีดเดอร์ BSA05', date: ymd(d4), startTime: '09:00', endTime: '11:30',
+        area: JSON.stringify({ areas: [], feeders: ['BSA05'], transformers: [] }),
+        areaText: 'ฟีดเดอร์ BSA05', reason: 'งานบำรุงรักษาตามแผน', status: 'เสร็จสิ้น', createdBy: 'admin', createdAt: stamp, updatedAt: stamp,
+        decision: JSON.stringify({ approvedBy: 'admin', approvedAt: at(d4, -7, '10:05:00'), verdict: 'amber', title: 'ดับไฟได้ เมื่อส่งไฟสำรองถึงบ้านครบ', need: 1, affected: onFeeder('BSA05').length, reason: 'ส่ง Power Box 1 ชุดก่อนเริ่มงาน' })
       }
     ];
     const notifications = [];
@@ -1564,8 +1716,34 @@ const Local = {
       notifications.push({ id: 'NDEMO' + i, outageId: 'ODEMO1', patientId: p.id, ca: p.ca, patientName: fullName(p), status: i ? 'ติดต่อไม่ได้' : 'แจ้งแล้ว', method: 'โทรศัพท์', note: i ? 'โทร 2 ครั้งไม่มีผู้รับสาย' : 'ผู้ดูแลรับทราบ เตรียมถังออกซิเจนสำรอง', by: 'staff', at: stamp });
     });
     patients.filter(p => p.feeder === 'BSA02' && p.status === 'ใช้งาน').forEach((p, i) => {
-      notifications.push({ id: 'NDEMOB' + i, outageId: 'ODEMO2', patientId: p.id, ca: p.ca, patientName: fullName(p), status: 'แจ้งแล้ว', method: 'โทรศัพท์', note: '', by: 'staff', at: stamp });
+      notifications.push({ id: 'NDEMOB' + i, outageId: 'ODEMO2', patientId: p.id, ca: p.ca, patientName: fullName(p), status: 'แจ้งแล้ว', method: 'โทรศัพท์', note: '', by: 'staff', at: at(d2, -4, '10:' + pad2(10 + i) + ':00') });
     });
+    patients.filter(p => p.tambon === 'ทองมงคล' && p.status === 'ใช้งาน').forEach((p, i) => {
+      notifications.push({ id: 'NDEMOC' + i, outageId: 'ODEMO3', patientId: p.id, ca: p.ca, patientName: fullName(p), status: 'แจ้งแล้ว', method: 'โทรศัพท์', note: '', support: i === 0 ? 'ส่งไฟสำรองแล้ว' : i === 1 ? 'ผู้ป่วยมีไฟสำรองเอง' : 'ไม่ต้องช่วยเหลือ', followUp: 'ปกติ', by: 'staff', at: at(d3, 0, '14:' + pad2(20 + i * 3) + ':00') });
+    });
+    onFeeder('BSA05').forEach((p, i) => {
+      notifications.push({ id: 'NDEMOD' + i, outageId: 'ODEMO4', patientId: p.id, ca: p.ca, patientName: fullName(p), status: i === 2 ? 'ติดต่อไม่ได้' : 'แจ้งแล้ว', method: i % 2 ? 'เข้าพบที่บ้าน' : 'โทรศัพท์', note: '', support: i === 0 ? 'ส่งไฟสำรองแล้ว' : '', by: 'staff', at: at(d4, -4, '13:' + pad2(10 + i) + ':00') });
+    });
+    // บันทึกการตรวจก่อนงดจ่ายไฟย้อนหลัง (ตัวเลขสมมติสำหรับโหมดทดลอง)
+    const logs = [];
+    for (let k = 5; k >= 0; k--) {
+      const md = new Date(); md.setDate(1); md.setMonth(md.getMonth() - k);
+      const day = (n) => { const x = new Date(md); x.setDate(n); return x > new Date() ? new Date() : x; };
+      const all = 160 + ((5 - k) * 23) % 70, stop = 2 + (k % 3), hold = 1 + (k % 2);
+      logs.push({ time: ymd(day(8)) + ' 09:12:00', user: 'staff', action: 'ตรวจรายการงดจ่ายไฟ', detail: 'รายชื่องดจ่ายไฟ.xlsx: ' + all + ' ราย ห้ามงดจ่าย ' + stop + ' ต้องพิจารณา ' + hold, stats: JSON.stringify({ checks: all, stop, hold, info: 1, verify: all - stop - hold - 1, batches: 1 }) });
+      for (let j = 0; j < 4 + (k % 3); j++) {
+        const kk = j === 0 ? 'stop' : j === 1 && k % 2 ? 'hold' : 'verify';
+        logs.push({ time: ymd(day(12 + j)) + ' 1' + j + ':30:00', user: 'staff', action: 'ตรวจ CA ก่อนงดจ่ายไฟ', detail: 'ตัวอย่าง → ' + (kk === 'stop' ? 'ห้ามงดจ่ายไฟ' : kk === 'hold' ? 'ระงับการงดจ่ายไฟไว้ก่อน' : 'ไม่พบในทะเบียนผู้ป่วย'), stats: JSON.stringify({ checks: 1, [kk]: 1 }) });
+      }
+    }
+    logs.sort((a, b) => a.time.localeCompare(b.time));
+    logs.push({ time: stamp, user: 'system', action: 'สร้างข้อมูลตัวอย่าง', detail: 'โหมดทดลอง' });
+    const ex1 = new Date(); ex1.setDate(ex1.getDate() - 20);
+    const ex2 = new Date(); ex2.setDate(ex2.getDate() - 8);
+    const expansion = [
+      { id: 'XDEMO1', date: ymd(ex1), org: '(ตัวอย่าง) กฟภ. สาขาข้างเคียง', orgType: 'สาขา กฟภ.', activity: 'ศึกษาดูงาน', people: '8', detail: 'ตัวอย่างการบันทึก: ดูการตรวจ CA ก่อนงดจ่ายไฟและการประเมินแผนดับไฟ', link: '', createdBy: 'admin', createdAt: stamp, updatedAt: stamp },
+      { id: 'XDEMO2', date: ymd(ex2), org: '(ตัวอย่าง) รพ.สต. ในพื้นที่', orgType: 'หน่วยงานสาธารณสุข', activity: 'ร่วมเครือข่ายข้อมูล', people: '3', detail: 'ตัวอย่างการบันทึก: ให้ อสม. ช่วยแจ้งต่ออายุสิทธิ์ผ่าน QR', link: '', createdBy: 'admin', createdAt: stamp, updatedAt: stamp }
+    ];
     // รหัสผ่านโหมดทดลอง (คำนวณไว้แล้ว): admin1234 / staff1234 / viewer1234
     return {
       users: [
@@ -1573,12 +1751,12 @@ const Local = {
         { username: 'staff', name: 'เจ้าหน้าที่ (ทดลอง)', role: 'staff', salt: 'demo', hash: '', pw: 'staff1234', active: true, mustChange: false, createdAt: stamp },
         { username: 'viewer', name: 'ผู้ดูข้อมูล (ทดลอง)', role: 'viewer', salt: 'demo', hash: '', pw: 'viewer1234', active: true, mustChange: false, createdAt: stamp }
       ],
-      sessions: {}, settings: {}, patients, outages, notifications,
+      sessions: {}, settings: {}, patients, outages, notifications, expansion,
       requests: [
         { id: 'R' + String(new Date().getFullYear()).slice(2) + '1118-K7QD', createdAt: stamp, type: 'ลงทะเบียนใหม่', contactName: 'สมใจ มีสุข', relation: 'ญาติ/ผู้ดูแล', prefix: 'นาง', firstName: 'บุญมา', lastName: 'มีสุข', houseNo: '55', moo: '4', tambon: 'ร่อนทอง', amphoe: 'บางสะพาน', province: 'ประจวบคีรีขันธ์', phone: '081-555-0101', phone2: '', ca: '020011223344', equipment: 'เครื่องผลิตออกซิเจน/ที่นอนลม', backupTypes: '', backupMinutes: '', hospital: 'รพ.สต.ร่อนทอง', note: 'บ้านอยู่ติดวัด', consentAt: stamp, status: 'รอตรวจสอบ', reviewedBy: '', reviewedAt: '', patientId: '', reason: '' },
         { id: 'R' + String(new Date().getFullYear()).slice(2) + '1119-P2MX', createdAt: stamp, type: 'ต่ออายุสิทธิ์', contactName: 'อสม.วิไล', relation: 'อสม.', prefix: patients[5].prefix, firstName: patients[5].firstName, lastName: patients[5].lastName, houseNo: patients[5].houseNo, moo: patients[5].moo, tambon: patients[5].tambon, amphoe: 'บางสะพาน', province: 'ประจวบคีรีขันธ์', phone: patients[5].phone || '089-111-2233', phone2: '', ca: patients[5].ca, equipment: patients[5].equipment, backupTypes: 'แบตเตอรี่/UPS', backupMinutes: '45', hospital: patients[5].hospital, note: '', consentAt: stamp, status: 'รอตรวจสอบ', reviewedBy: '', reviewedAt: '', patientId: '', reason: '' }
       ],
-      logs: [{ time: stamp, user: 'system', action: 'สร้างข้อมูลตัวอย่าง', detail: 'โหมดทดลอง' }]
+      logs
     };
   },
   async ensureHashes() {
@@ -1597,7 +1775,7 @@ const Local = {
 const state = {
   token: null, user: null,
   settings: clone(DEFAULT_SETTINGS),
-  patients: [], outages: [], notifications: [], requests: [],
+  patients: [], outages: [], notifications: [], requests: [], expansion: [],
   sheet: null, needsSheet: false, sheetError: '',
   route: { page: 'dashboard', id: null, query: {} },
   filters: { q: '', tambon: '', equip: '', prio: '', status: 'ใช้งาน', missing: '', sort: 'prio' },
@@ -1626,6 +1804,8 @@ function applySettings(raw) {
     ['noticeDays', 'powerBoxCount', 'arrearsLimit'].forEach(k => { if (raw[k] !== undefined && raw[k] !== '' && isFinite(parseInt(raw[k], 10))) s[k] = Math.max(0, parseInt(raw[k], 10)); });
     if (typeof raw.emergencyPhone === 'string' && raw.emergencyPhone.trim()) s.emergencyPhone = raw.emergencyPhone.trim();
     if (typeof raw.publicEnabled === 'boolean') s.publicEnabled = raw.publicEnabled;
+    if (typeof raw.alertEmails === 'string') s.alertEmails = raw.alertEmails.trim();
+    if (typeof raw.appUrl === 'string') s.appUrl = raw.appUrl.trim();
     if (Array.isArray(raw.mapCenter) && raw.mapCenter.length === 2 && raw.mapCenter.every(x => isFinite(parseFloat(x)))) s.mapCenter = raw.mapCenter.map(Number);
     if (isFinite(parseInt(raw.mapZoom, 10))) s.mapZoom = parseInt(raw.mapZoom, 10);
   }
@@ -1642,6 +1822,8 @@ async function loadAll(silent) {
   state.outages = data.outages || [];
   state.notifications = data.notifications || [];
   state.requests = data.requests || [];
+  state.expansion = data.expansion || [];
+  state.stats = null; // โหลดสถิติใหม่เมื่อเปิดหน้าผลลัพธ์
   state.sheet = data.sheet;
   state.needsSheet = !!data.needsSheet;
   state.sheetError = data.sheetError || '';
@@ -1670,6 +1852,7 @@ const ROUTES = {
   patients: { title: 'ทะเบียนผู้ป่วย', icon: 'users', render: (v, r) => renderPatients(v, r) },
   map: { title: 'แผนที่', icon: 'map', render: (v, r) => renderMap(v, r) },
   requests: { title: 'คำขอจากประชาชน', icon: 'inbox', render: (v, r) => renderRequests(v, r) },
+  impact: { title: 'ผลลัพธ์และการขยายผล', icon: 'trend', render: (v, r) => renderImpact(v, r) },
   import: { title: 'นำเข้า Excel', icon: 'upload', render: (v, r) => { impReset(); renderImport(v, r); }, min: 3 },
   settings: { title: 'ตั้งค่า', icon: 'settings', render: (v, r) => renderSettings(v, r) }
 };
@@ -1735,6 +1918,8 @@ function renderShell() {
         ${navItem('patients', '<span class="count" id="nav-count"></span>')}
         ${navItem('map')}
         ${navItem('requests', '<span class="count" id="nav-req"></span>')}
+        <div class="group">ติดตามผล</div>
+        ${navItem('impact')}
         <div class="group admin-only">ผู้ดูแลระบบ</div>
         <span class="admin-only">${navItem('import')}</span>
         ${navItem('settings')}
@@ -1814,6 +1999,7 @@ function openMoreMenu() {
       <a href="#/settings" data-close><span class="ico ok">${icon('user')}</span><span><b>${esc(u.name || u.username)}</b><small>${esc((ROLES[u.role] || {}).label || '')}</small></span></a>
       <a href="#/map" data-close><span class="ico">${icon('map')}</span><span><b>แผนที่ผู้ป่วย</b><small>ตำแหน่งบ้านและนำทาง</small></span></a>
       <a href="#/requests" data-close><span class="ico">${icon('inbox')}</span><span><b>คำขอจากประชาชน</b><small>${state.requests.filter(r => r.status === 'รอตรวจสอบ').length} รายการรอตรวจสอบ</small></span></a>
+      <a href="#/impact" data-close><span class="ico">${icon('trend')}</span><span><b>ผลลัพธ์และการขยายผล</b><small>ตัวเลขผลงาน และบันทึกการศึกษาดูงาน</small></span></a>
       ${isAdmin() ? `<a href="#/import" data-close><span class="ico">${icon('upload')}</span><span><b>นำเข้าข้อมูลจาก Excel</b><small>เพิ่มหรืออัปเดตรายชื่อจากไฟล์</small></span></a>` : ''}
       <a href="#/settings" data-close><span class="ico">${icon('settings')}</span><span><b>ตั้งค่า</b><small>${isAdmin() ? 'การเชื่อมต่อ ผู้ใช้ ประเภทเครื่องมือ' : 'เปลี่ยนรหัสผ่าน'}</small></span></a>
       <a href="#" data-x="sync"><span class="ico">${icon('refresh')}</span><span><b>โหลดข้อมูลล่าสุด</b><small>${state.lastSync ? 'ล่าสุด ' + state.lastSync.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.' : ''}</small></span></a>
@@ -1833,7 +2019,7 @@ async function logout() {
   if (!ok) return;
   try { await Api.call('logout'); } catch (e) { /* ignore */ }
   store.del('session');
-  state.token = null; state.user = null; state.patients = []; state.outages = []; state.notifications = [];
+  state.token = null; state.user = null; state.patients = []; state.outages = []; state.notifications = []; state.expansion = []; state.stats = null;
   if (typeof state.cleanup === 'function') state.cleanup();
   renderLogin();
 }
@@ -3656,7 +3842,7 @@ function renderImpStep3(view, steps) {
    ===================================================================== */
 function renderSettings(view, r) {
   const tabs = isAdmin()
-    ? [['connection', 'การเชื่อมต่อฐานข้อมูล', 'database'], ['general', 'ข้อมูลหน่วยงาน', 'home'], ['equipment', 'เกณฑ์การตัดสินใจ', 'shield'], ['public', 'ช่องทางประชาชน', 'qr'], ['users', 'ผู้ใช้งาน', 'users'], ['account', 'บัญชีของฉัน', 'key'], ['data', 'สำรองข้อมูลและประวัติ', 'history']]
+    ? [['connection', 'การเชื่อมต่อฐานข้อมูล', 'database'], ['general', 'ข้อมูลหน่วยงาน', 'home'], ['equipment', 'เกณฑ์การตัดสินใจ', 'shield'], ['public', 'ช่องทางประชาชน', 'qr'], ['share', 'ขยายผลและระบบอัตโนมัติ', 'share'], ['users', 'ผู้ใช้งาน', 'users'], ['account', 'บัญชีของฉัน', 'key'], ['data', 'สำรองข้อมูลและประวัติ', 'history']]
     : [['account', 'บัญชีของฉัน', 'key']];
   let tab = r.query.tab || state.settingsTab || tabs[0][0];
   if (!tabs.some(t => t[0] === tab)) tab = tabs[0][0];
@@ -3667,7 +3853,7 @@ function renderSettings(view, r) {
     <div class="set-body" id="set-body"></div></div>`;
   $$('[data-tab]', view).forEach(b => b.addEventListener('click', () => { state.settingsTab = b.dataset.tab; history.replaceState(null, '', '#/settings'); route(); }));
   const body = $('#set-body', view);
-  ({ connection: setConnection, general: setGeneral, equipment: setEquipment, public: setPublicChannel, users: setUsers, account: setAccount, data: setData })[tab](body);
+  ({ connection: setConnection, general: setGeneral, equipment: setEquipment, public: setPublicChannel, share: setShare, users: setUsers, account: setAccount, data: setData })[tab](body);
 }
 
 async function saveSettingsObj(next, msg) {
@@ -3682,7 +3868,10 @@ function settingsPayload() {
   return {
     officeName: s.officeName, officePhone: s.officePhone || '', defaultAmphoe: s.defaultAmphoe, defaultProvince: s.defaultProvince, tambons: s.tambons.slice(),
     equipment: clone(s.equipment), mapCenter: s.mapCenter.slice(), mapZoom: s.mapZoom,
-    noticeDays: s.noticeDays, powerBoxCount: s.powerBoxCount, arrearsLimit: s.arrearsLimit, emergencyPhone: s.emergencyPhone, publicEnabled: s.publicEnabled
+    noticeDays: s.noticeDays, powerBoxCount: s.powerBoxCount, arrearsLimit: s.arrearsLimit, emergencyPhone: s.emergencyPhone, publicEnabled: s.publicEnabled,
+    alertEmails: s.alertEmails || '',
+    // ลิงก์หน้าเว็บ ใช้ในอีเมลสรุปงานอัตโนมัติ (บันทึกเมื่อเปิดจาก https เช่น GitHub Pages)
+    appUrl: /^https:\/\//.test(location.href) ? location.href.split('#')[0] : (s.appUrl || '')
   };
 }
 
@@ -3767,7 +3956,7 @@ async function setConnection(body) {
     <div class="field" style="margin-top:16px">
       <label for="sheet-url">URL ของ Google Sheet</label>
       <input class="input" id="sheet-url" type="url" placeholder="https://docs.google.com/spreadsheets/d/xxxxxxxx/edit" value="${esc(cfg.sheetUrl || '')}">
-      <span class="hint">ระบบจะสร้างชีต "ผู้ป่วย" "งานแจ้งดับไฟ" "บันทึกการแจ้ง" "บันทึกการใช้งาน" ให้อัตโนมัติ บัญชี Google ที่ Deploy สคริปต์ต้องมีสิทธิ์แก้ไขไฟล์นี้ ข้อมูลผู้ใช้และการตั้งค่าเก็บใน Apps Script จึงไม่หายเมื่อเปลี่ยนไฟล์</span>
+      <span class="hint">ระบบจะสร้างชีตที่จำเป็น (ผู้ป่วย งานแจ้งดับไฟ บันทึกการแจ้ง คำขอจากประชาชน การขยายผล บันทึกการใช้งาน) ให้อัตโนมัติ บัญชี Google ที่ Deploy สคริปต์ต้องมีสิทธิ์แก้ไขไฟล์นี้ ข้อมูลผู้ใช้และการตั้งค่าเก็บใน Apps Script จึงไม่หายเมื่อเปลี่ยนไฟล์</span>
     </div>
     <div class="toolbar" style="margin-top:14px"><button class="btn primary" id="sheet-save">${icon('database')}บันทึกและใช้ไฟล์นี้</button></div>`;
   $('#sheet-save', box).addEventListener('click', async () => {
@@ -4042,6 +4231,110 @@ async function setData(body) {
   } catch (err) { $('#logs', body).innerHTML = '<div class="banner err">' + icon('alert') + '<div>' + esc(err.message) + '</div></div>'; }
 }
 
+/* ---------- ขยายผลไปสาขาอื่น และระบบอัตโนมัติ ---------- */
+const TEMPLATE_KIND = 'settings-template';
+function settingsTemplate() {
+  const p = settingsPayload();
+  delete p.alertEmails; delete p.appUrl;
+  return { app: 'pea-medical-power', kind: TEMPLATE_KIND, version: CONFIG.VERSION, exportedAt: nowStr(), from: state.settings.officeName, settings: p };
+}
+function downloadJSON(name, obj) {
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function setShare(body) {
+  const st = state.settings;
+  body.innerHTML = `
+  <section class="panel"><div class="panel-h"><h2>ชุดขยายผลสำหรับสาขาอื่น</h2></div><div class="panel-b">
+    <p class="muted" style="margin-top:0">สาขาอื่นติดตั้งระบบนี้ได้เองบน Google Sheet และ GitHub ของสาขา ไม่มีค่าใช้จ่าย ข้อมูลผู้ป่วยของแต่ละสาขาแยกจากกัน ไม่มีการส่งรายชื่อผู้ป่วยข้ามสาขา</p>
+    <ol class="how">
+      <li>ส่งไฟล์ <b>index.html</b>, <b>Code.gs</b>, <b>README.md</b> และ<b>ไฟล์เกณฑ์การตัดสินใจ</b> (ปุ่มด้านล่าง) ให้สาขาปลายทาง</li>
+      <li>สาขาปลายทางติดตั้งตาม README ใช้เวลาประมาณ 30 นาที</li>
+      <li>ผู้ดูแลระบบของสาขาปลายทางเปิดหน้านี้ แล้วกด <b>นำเข้าไฟล์เกณฑ์</b> จากนั้นแก้ชื่อสาขา ตำบล และพิกัดแผนที่ในแท็บ "ข้อมูลหน่วยงาน"</li>
+      <li>นำเข้ารายชื่อผู้ป่วยของสาขาจาก Excel ด้วยแบบฟอร์มเดียวกัน</li>
+      <li>บันทึกในหน้า <a href="#/impact">ผลลัพธ์และการขยายผล</a> ว่าสาขานั้นนำระบบไปใช้ แนบหนังสือหรือภาพถ่ายเป็นหลักฐาน</li>
+    </ol>
+    <div class="toolbar" style="margin-top:14px">
+      <button class="btn primary" id="sh-export">${icon('download')}ดาวน์โหลดไฟล์เกณฑ์การตัดสินใจ</button>
+      <label class="btn ghost" for="sh-file" style="cursor:pointer">${icon('upload')}นำเข้าไฟล์เกณฑ์จากสาขาอื่น</label>
+      <input type="file" id="sh-file" accept=".json,application/json" hidden>
+      <button class="btn ghost" id="sh-tpl">${icon('sheet')}แบบฟอร์ม Excel รายชื่อผู้ป่วย</button>
+    </div>
+    <p class="hint" style="margin-bottom:0">ไฟล์เกณฑ์มีเฉพาะการตั้งค่า (เครื่องมือแพทย์ เวลาที่ทนไฟดับได้ เกณฑ์แจ้งล่วงหน้า ไฟสำรอง ข้อมูลหน่วยงาน) ไม่มีข้อมูลผู้ป่วย</p>
+  </div></section>
+  <section class="panel"><div class="panel-h"><h2>ระบบอัตโนมัติ: อีเมลสรุปงานและสำรองข้อมูล</h2></div><div class="panel-b">
+    <p class="muted" style="margin-top:0">ระบบส่งอีเมลสรุปงานที่ต้องติดตามทุกเช้า 07:00 น. เมื่อมีคำขอรอตรวจ แผนดับไฟใกล้ถึง หรือไฟดับฉุกเฉินที่ยังไม่ปิดงาน และสำรอง Google Sheet ทุกวันจันทร์ งานประจำจึงไม่ขึ้นกับว่าใครจำได้</p>
+    <div id="auto-state"><p class="muted">กำลังตรวจสถานะ…</p></div>
+    <div class="field" style="margin-top:16px;max-width:620px"><label for="sh-emails">อีเมลผู้รับเพิ่มเติม</label>
+      <input class="input" id="sh-emails" type="text" inputmode="email" value="${esc(st.alertEmails || '')}" placeholder="chief@pea.co.th, staff@pea.co.th" autocomplete="off" spellcheck="false">
+      <span class="hint">คั่นด้วยเครื่องหมายจุลภาค เจ้าของบัญชี Google ที่ติดตั้งระบบได้รับอีเมลเสมอ อีเมลมีเฉพาะจำนวน ไม่มีชื่อหรือที่อยู่ผู้ป่วย</span></div>
+    <div class="toolbar" style="margin-top:12px"><button class="btn primary" id="sh-save">${icon('check')}บันทึกผู้รับอีเมล</button></div>
+  </div></section>`;
+
+  $('#sh-export', body).addEventListener('click', () => {
+    downloadJSON('เกณฑ์ไฟฟ้าเพื่อชีวิต_' + st.officeName.replace(/[\\/:*?"<>|\s]+/g, '') + '.json', settingsTemplate());
+    toast('ดาวน์โหลดไฟล์เกณฑ์แล้ว');
+  });
+  $('#sh-tpl', body).addEventListener('click', downloadTemplate);
+  $('#sh-file', body).addEventListener('change', async (e) => {
+    const f = e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    let data;
+    try { data = JSON.parse(await f.text()); } catch (err) { toast('อ่านไฟล์ไม่ได้ ต้องเป็นไฟล์ .json ที่ดาวน์โหลดจากระบบนี้', 'err'); return; }
+    if (!data || data.app !== 'pea-medical-power' || data.kind !== TEMPLATE_KIND || !data.settings || typeof data.settings !== 'object') { toast('ไฟล์นี้ไม่ใช่ไฟล์เกณฑ์ของระบบไฟฟ้าเพื่อชีวิต', 'err'); return; }
+    openTemplateImport(data);
+  });
+  $('#sh-save', body).addEventListener('click', () => {
+    const raw = $('#sh-emails', body).value;
+    const list = raw.split(/[\s,;]+/).map(x => x.trim().toLowerCase()).filter(Boolean);
+    const bad = list.filter(x => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x));
+    if (bad.length) { toast('อีเมลไม่ถูกต้อง: ' + bad.join(', '), 'err'); return; }
+    saveSettingsObj(Object.assign(settingsPayload(), { alertEmails: Array.from(new Set(list)).join(', ') }), 'บันทึกผู้รับอีเมลแล้ว');
+  });
+  drawAutomationState($('#auto-state', body));
+}
+
+async function drawAutomationState(box) {
+  const steps = `<ol class="how" style="margin-top:10px">
+      <li>เปิดหน้า Apps Script ของระบบ กด <b>+</b> ข้างคำว่า "ไฟล์" &gt; <b>สคริปต์</b> ตั้งชื่อ <b>Automation</b> แล้ววางโค้ดจากไฟล์ <b>Automation.gs</b> กดบันทึก</li>
+      <li>เลือกฟังก์ชัน <b>installAutomation</b> กด <b>เรียกใช้</b> และอนุญาตสิทธิ์ ระบบจะส่งอีเมลทดสอบและสำรองข้อมูลชุดแรกทันที</li>
+      <li><b>การทำให้ใช้งานได้ &gt; จัดการการทำให้ใช้งานได้</b> กดรูปดินสอ เลือก <b>เวอร์ชันใหม่</b> แล้วกด <b>ทำให้ใช้งานได้</b></li>
+    </ol>`;
+  if (Api.isDemo()) { box.innerHTML = `<div class="conn-state demo"><span class="ico">${icon('info')}</span><span><b>ใช้ได้เมื่อเชื่อมต่อ Google Sheet แล้ว</b><small>โหมดทดลองไม่ส่งอีเมลและไม่สำรองข้อมูล</small></span></div><details class="box" style="margin-top:12px"><summary>${icon('info')}วิธีเปิดระบบอัตโนมัติ</summary><div>${steps}</div></details>`; return; }
+  let a = null;
+  try { a = (await Api.call('getConfig')).automation; } catch (err) { box.innerHTML = '<div class="banner err">' + icon('alert') + '<div>' + esc(err.message) + '</div></div>'; return; }
+  if (!box.isConnected) return;
+  if (!a) { box.innerHTML = `<div class="conn-state demo"><span class="ico">${icon('mail')}</span><span><b>ยังไม่ได้เพิ่มไฟล์ Automation.gs</b><small>ระบบหลักทำงานได้ตามปกติ ระบบอัตโนมัติเป็นส่วนเสริม</small></span></div>${steps}`; return; }
+  if (!a.installed) { box.innerHTML = `<div class="conn-state demo"><span class="ico">${icon('mail')}</span><span><b>เพิ่มไฟล์แล้ว แต่ยังไม่ได้เปิดใช้</b><small>เรียกใช้ฟังก์ชัน installAutomation ในหน้า Apps Script 1 ครั้ง</small></span></div>${steps}`; return; }
+  box.innerHTML = `<div class="conn-state live"><span class="ico">${icon('mail')}</span><span><b>ระบบอัตโนมัติทำงานอยู่ ทุกวันเวลา ${pad2(a.hour || 7)}:00 น.</b><small>ส่งสรุปล่าสุด ${esc(a.lastDigest ? thDateTime(a.lastDigest) : 'ยังไม่มี')} · สำรองข้อมูลล่าสุด ${esc(a.lastBackup ? thDateTime(a.lastBackup) : 'ยังไม่มี')}</small></span></div>
+    ${a.lastError ? `<div class="banner amber" style="margin-top:12px">${icon('alert')}<div><b>ข้อผิดพลาดล่าสุด</b>${esc(a.lastError)}</div></div>` : ''}`;
+}
+
+function openTemplateImport(data) {
+  const t = data.settings;
+  const eq = Array.isArray(t.equipment) ? t.equipment.filter(e => e && e.name) : [];
+  const m = openModal({
+    title: 'นำเข้าไฟล์เกณฑ์จากสาขาอื่น', size: 'lg', backdropClose: false,
+    body: `<p style="margin-top:0">ไฟล์จาก <b>${esc(data.from || '-')}</b> ${data.exportedAt ? 'ส่งออกเมื่อ ' + esc(thDateTime(data.exportedAt)) : ''}</p>
+      <div class="table-wrap" style="border:0"><table class="tbl"><thead><tr><th>เครื่องมือแพทย์</th><th>ระดับความเสี่ยง</th><th class="r">ทนไฟดับ (นาที)</th><th class="r">กำลังไฟ (วัตต์)</th></tr></thead><tbody>
+        ${eq.map(e => `<tr style="cursor:default"><td>${esc(e.name)}</td><td>${esc((PRIORITY[e.priority] || {}).label || '-')}</td><td class="r num">${esc(e.tolerance)}</td><td class="r num">${esc(e.watts)}</td></tr>`).join('')}
+      </tbody></table></div>
+      <p class="muted">แจ้งล่วงหน้า ${esc(t.noticeDays)} วัน · ไฟสำรองเคลื่อนที่ ${esc(t.powerBoxCount)} ชุด · ค้างชำระ ${esc(t.arrearsLimit)} เดือนจึงเข้าเกณฑ์พิจารณา · เบอร์ฉุกเฉิน ${esc(t.emergencyPhone)}</p>
+      <label class="check"><input type="checkbox" id="ti-org"><span>ใช้ข้อมูลหน่วยงานจากไฟล์ด้วย (ชื่อหน่วยงาน ตำบล อำเภอ จังหวัด พิกัดแผนที่)</span></label>
+      <p class="hint">ถ้าเป็นสาขาอื่น ไม่ต้องเลือกข้อนี้ แล้วกรอกข้อมูลสาขาของตัวเองในแท็บ "ข้อมูลหน่วยงาน"</p>`,
+    footer: `<button class="btn ghost" data-close>ยกเลิก</button><button class="btn primary" data-ok>${icon('check')}ใช้เกณฑ์นี้</button>`
+  });
+  $('[data-ok]', m.el).addEventListener('click', async () => {
+    const next = settingsPayload();
+    ['equipment', 'noticeDays', 'powerBoxCount', 'arrearsLimit', 'emergencyPhone'].forEach(k => { if (t[k] !== undefined) next[k] = clone(t[k]); });
+    if ($('#ti-org', m.el).checked) ['officeName', 'officePhone', 'defaultAmphoe', 'defaultProvince', 'tambons', 'mapCenter', 'mapZoom'].forEach(k => { if (t[k] !== undefined) next[k] = clone(t[k]); });
+    if (await saveSettingsObj(next, 'นำเข้าเกณฑ์แล้ว')) { m.close(); route(); }
+  });
+}
+
 /* =====================================================================
    เข้าสู่ระบบ และเริ่มต้นแอป
    ===================================================================== */
@@ -4257,7 +4550,8 @@ function renderCheck(view) {
     const list = patientsByCA(ca);
     const v = disconnectVerdict(list, arrears);
     res.innerHTML = verdictCardHTML(v, list, ca);
-    Api.call('logEvent', { what: 'ตรวจ CA ก่อนงดจ่ายไฟ', detail: ca + ' → ' + v.title + (v.p ? ' (' + v.p._name + ')' : '') }).catch(() => {});
+    Api.call('logEvent', { what: 'ตรวจ CA ก่อนงดจ่ายไฟ', detail: ca + ' → ' + v.title + (v.p ? ' (' + v.p._name + ')' : ''), stats: { checks: 1, [v.k]: 1 } }).catch(() => {});
+    state.stats = null;
     res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
   $('#ck-form', view).addEventListener('submit', e => {
@@ -4337,7 +4631,8 @@ async function batchCheck(file, box) {
   hide();
   const c = { all: data.length, stop: data.filter(x => x.v.k === 'stop').length, hold: data.filter(x => x.v.k === 'hold').length, info: data.filter(x => x.v.k === 'info').length };
   const flagged = data.filter(x => x.v.k !== 'verify');
-  Api.call('logEvent', { what: 'ตรวจรายการงดจ่ายไฟ', detail: file.name + ': ' + c.all + ' ราย ห้ามงดจ่าย ' + c.stop + ' ต้องพิจารณา ' + c.hold }).catch(() => {});
+  Api.call('logEvent', { what: 'ตรวจรายการงดจ่ายไฟ', detail: file.name + ': ' + c.all + ' ราย ห้ามงดจ่าย ' + c.stop + ' ต้องพิจารณา ' + c.hold, stats: { checks: c.all, stop: c.stop, hold: c.hold, info: c.info, verify: c.all - c.stop - c.hold - c.info, batches: 1 } }).catch(() => {});
+  state.stats = null;
   box.innerHTML = `
     <div class="sumgrid" style="margin-top:16px">
       <div><b class="num">${fmtN(c.all)}</b><small>CA ในไฟล์</small></div>
@@ -4681,6 +4976,335 @@ function bindPublic(sub) {
       btn.disabled = false; btn.innerHTML = icon('check') + 'ส่งคำขอ';
     }
   });
+}
+
+/* =====================================================================
+   หน้า: ผลลัพธ์และการขยายผล
+   ตัวเลขผลงานคำนวณจากบันทึกการใช้งานจริงในระบบ (ไม่ต้องกรอกเพิ่ม)
+   และบันทึกการขยายผล เช่น หน่วยงานที่มาศึกษาดูงานหรือนำระบบไปใช้
+   ===================================================================== */
+function fiscalYearOf(d) { return d.getMonth() >= 9 ? d.getFullYear() + 1 : d.getFullYear(); }
+function impactPeriods() {
+  const now = new Date();
+  const fy = fiscalYearOf(now);
+  const m12 = new Date(now.getFullYear(), now.getMonth() - 11, 1);
+  return [
+    { k: 'all', label: 'ตั้งแต่เริ่มใช้ระบบ', from: '0000-01-01', to: '9999-12-31' },
+    { k: 'fy', label: 'ปีงบประมาณ ' + (fy + 543), from: (fy - 1) + '-10-01', to: fy + '-09-30' },
+    { k: 'fyPrev', label: 'ปีงบประมาณ ' + (fy + 542), from: (fy - 2) + '-10-01', to: (fy - 1) + '-09-30' },
+    { k: '12m', label: '12 เดือนล่าสุด', from: ymd(m12), to: ymd(now) }
+  ];
+}
+const inPer = (s, per) => { const d = String(s || '').slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= per.from && d <= per.to; };
+const pctOf = (n, d) => (d ? Math.round(n / d * 100) : null);
+function daysBetween(a, b) { const x = parseYmd(a), y = parseYmd(b); return x && y ? Math.round((y - x) / 86400000) : null; }
+function monthsBetween(a, b) {
+  const out = [];
+  let [y, m] = a.split('-').map(Number);
+  const [y2, m2] = b.split('-').map(Number);
+  while ((y < y2 || (y === y2 && m <= m2)) && out.length < 240) { out.push(y + '-' + pad2(m)); m++; if (m > 12) { m = 1; y++; } }
+  return out;
+}
+const monthLabel = (m) => TH_MONTHS[+m.slice(5, 7) - 1] + ' ' + String(+m.slice(0, 4) + 543).slice(2);
+
+function computeImpact(per, stats) {
+  const s = state.settings;
+  const today = ymd();
+  const months = (stats && stats.months) || {};
+  const chk = { checks: 0, stop: 0, hold: 0, info: 0, verify: 0, batches: 0 };
+  Object.keys(months).filter(m => m >= per.from.slice(0, 7) && m <= per.to.slice(0, 7))
+    .forEach(m => STAT_KEYS.forEach(k => { chk[k] += Number(months[m][k]) || 0; }));
+
+  // ดับไฟตามแผน: ประเมินก่อนอนุมัติ และแจ้งผู้ป่วยล่วงหน้า
+  const outs = state.outages.filter(o => inPer(o.date, per));
+  const planned = outs.filter(o => !isEmergency(o) && o.status !== 'ยกเลิก');
+  const approved = planned.filter(o => decisionOf(o).approvedAt);
+  const plan = { total: planned.length, approved: approved.length, done: 0, houses: 0, notified: 0, advance: 0 };
+  planned.filter(o => o.date <= today).forEach(o => {
+    const d = decisionOf(o);
+    const ns = state.notifications.filter(n => n.outageId === o.id);
+    const aff = d.affected !== undefined ? Math.max(Number(d.affected) || 0, ns.length) : affectedPatients(o).length;
+    const ok = ns.filter(n => n.status === 'แจ้งแล้ว');
+    plan.done++;
+    plan.houses += aff;
+    plan.notified += Math.min(aff, ok.length);
+    plan.advance += Math.min(aff, ok.filter(n => { const g = daysBetween(String(n.at || '').slice(0, 10), o.date); return g !== null && g >= s.noticeDays; }).length);
+  });
+
+  // ไฟดับฉุกเฉิน: เวลาจ่ายไฟคืน และการช่วยเหลือ
+  const emer = outs.filter(isEmergency);
+  const restored = emer.filter(o => o.startAt && o.restoredAt);
+  const emIds = new Set(emer.map(o => o.id));
+  const emNotes = state.notifications.filter(n => emIds.has(n.outageId));
+  const em = {
+    total: emer.length, restored: restored.length,
+    avg: restored.length ? restored.reduce((a, o) => a + elapsedMin(o), 0) / restored.length : null,
+    houses: emer.reduce((a, o) => a + affectedPatients(o).length, 0),
+    helped: emNotes.filter(n => n.support && n.support !== 'ไม่ต้องช่วยเหลือ').length,
+    followed: emNotes.filter(n => n.followUp).length
+  };
+
+  // ช่องทางประชาชน
+  const reqs = state.requests.filter(r => inPer(r.createdAt, per));
+  const resolved = reqs.filter(r => r.reviewedAt && r.status !== 'รอตรวจสอบ');
+  const pub = {
+    total: reqs.length,
+    byType: REQUEST_TYPES.map(t => ({ t, n: reqs.filter(r => r.type === t).length })),
+    approved: reqs.filter(r => r.status === 'อนุมัติ').length,
+    rejected: reqs.filter(r => r.status === 'ปฏิเสธ').length,
+    pending: reqs.filter(r => r.status === 'รอตรวจสอบ').length,
+    avgDays: resolved.length ? resolved.reduce((a, r) => a + Math.max(0, daysBetween(r.createdAt.slice(0, 10), r.reviewedAt.slice(0, 10)) || 0), 0) / resolved.length : null
+  };
+
+  // ทะเบียนผู้ป่วย (ข้อมูล ณ วันนี้) และที่มาของรายชื่อใหม่ในช่วงที่เลือก
+  const active = state.patients.filter(isActive);
+  const reg = {
+    active: active.length,
+    ca: active.filter(p => p._ca).length,
+    phone: active.filter(p => p.phone || p.phone2).length,
+    geo: active.filter(p => p.lat && p.lng).length,
+    valid: active.filter(p => p._reg.k === 'valid' || p._reg.k === 'due').length,
+    backup: active.filter(p => (parseFloat(p.backupMinutes) || 0) > 0 || p.backupTypes).length,
+    field: state.patients.filter(p => p.source === 'ลงทะเบียนหน้างาน' && inPer(p.createdAt, per)).length,
+    online: state.patients.filter(p => /^คำขอออนไลน์/.test(p.source || '') && inPer(p.createdAt, per)).length
+  };
+
+  // การขยายผล
+  const exp = (state.expansion || []).filter(e => inPer(e.date, per)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const ex = {
+    list: exp,
+    byAct: EXP_ACTIVITIES.map(a => ({ a, n: exp.filter(e => e.activity === a).length })).filter(x => x.n),
+    orgs: new Set(exp.map(e => e.org.trim())).size,
+    people: exp.reduce((a, e) => a + (parseInt(e.people, 10) || 0), 0),
+    adopted: new Set(exp.filter(e => e.activity === 'นำระบบไปใช้').map(e => e.org.trim())).size
+  };
+
+  // ตารางรายเดือน
+  const last = (per.to < today ? per.to : today).slice(0, 7);
+  let first = per.from.slice(0, 7);
+  if (per.k === 'all') {
+    const c = [stats && stats.since].concat(state.outages.map(o => o.date), state.requests.map(r => r.createdAt), (state.expansion || []).map(e => e.date))
+      .filter(Boolean).map(x => String(x).slice(0, 7)).filter(x => /^\d{4}-\d{2}$/.test(x) && x <= last).sort();
+    first = c[0] || last;
+  }
+  let mlist = first <= last ? monthsBetween(first, last) : [];
+  if (mlist.length > 24) mlist = mlist.slice(-24);
+  const monthly = mlist.map(m => {
+    const b = months[m] || {};
+    const sameM = (v) => String(v || '').slice(0, 7) === m;
+    return {
+      m, checks: b.checks || 0, prevented: (b.stop || 0) + (b.hold || 0),
+      planned: state.outages.filter(o => !isEmergency(o) && o.status !== 'ยกเลิก' && sameM(o.date)).length,
+      emer: state.outages.filter(o => isEmergency(o) && sameM(o.date)).length,
+      reqs: state.requests.filter(r => sameM(r.createdAt)).length,
+      exp: (state.expansion || []).filter(e => sameM(e.date)).length
+    };
+  });
+  return { per, chk, plan, em, pub, reg, ex, monthly, statsOk: !!stats && !stats.error, statsErr: stats && stats.error };
+}
+
+function renderImpact(view) {
+  const periods = impactPeriods();
+  const per = periods.find(p => p.k === state.impactPer) || periods[0];
+  setTitle('ผลลัพธ์และการขยายผล', 'ตัวเลขจากการใช้งานจริงในระบบ ' + esc(per.label));
+  const I = computeImpact(per, state.stats);
+  const loading = !state.stats;
+  const na = '<span class="na">–</span>';
+  const pctTxt = (v) => (v === null ? na : v + '<small>%</small>');
+  const prevented = I.chk.stop + I.chk.hold;
+
+  const kpi = (cls, big, label, sub) => `<div class="imp-kpi ${cls}"><b class="num">${big}</b><span class="lbl">${label}</span><span class="sub">${sub}</span></div>`;
+  const kpis = [
+    kpi('lead', loading ? '<span class="na">…</span>' : I.statsOk ? fmtN(prevented) : na, 'ครั้งที่ระบบหยุดการงดจ่ายไฟบ้านผู้ป่วย',
+      loading ? 'กำลังโหลดสถิติการตรวจ' : !I.statsOk ? esc(I.statsErr || 'โหลดสถิติไม่สำเร็จ') : I.chk.checks ? 'จากการตรวจ CA ' + fmtN(I.chk.checks) + ' ราย ห้ามงดจ่าย ' + fmtN(I.chk.stop) + ' ส่งพิจารณา ' + fmtN(I.chk.hold) : 'ยังไม่มีการตรวจ CA ในช่วงนี้'),
+    kpi('', pctTxt(pctOf(I.plan.approved, I.plan.total)), 'แผนดับไฟที่ประเมินบ้านผู้ป่วยก่อนอนุมัติ',
+      I.plan.total ? fmtN(I.plan.approved) + ' จาก ' + fmtN(I.plan.total) + ' แผน มีผลประเมินและผู้อนุมัติบันทึกไว้' : 'ยังไม่มีแผนดับไฟในช่วงนี้'),
+    kpi('', pctTxt(pctOf(I.plan.notified, I.plan.houses)), 'บ้านผู้ป่วยได้รับแจ้งก่อนดับไฟตามแผน',
+      I.plan.houses ? fmtN(I.plan.notified) + ' จาก ' + fmtN(I.plan.houses) + ' หลัง แจ้งล่วงหน้าอย่างน้อย ' + state.settings.noticeDays + ' วัน ' + pctOf(I.plan.advance, I.plan.houses) + '%' : 'ยังไม่มีแผนดับไฟที่ดำเนินการแล้ว'),
+    kpi('', I.em.avg === null ? na : I.em.avg < 600 ? Math.round(I.em.avg) + '<small>นาที</small>' : (Math.round(I.em.avg / 6) / 10) + '<small>ชม.</small>', 'เวลาเฉลี่ยจ่ายไฟคืนเมื่อไฟดับฉุกเฉิน',
+      I.em.total ? fmtN(I.em.total) + ' เหตุ บ้านผู้ป่วยในพื้นที่ ' + fmtN(I.em.houses) + ' หลัง ส่งความช่วยเหลือ ' + fmtN(I.em.helped) + ' หลัง' : 'ไม่มีเหตุไฟดับฉุกเฉินในช่วงนี้')
+  ].join('');
+
+  const maxC = Math.max(1, ...I.monthly.map(x => x.checks));
+  const tot = I.monthly.reduce((a, x) => { ['checks', 'prevented', 'planned', 'emer', 'reqs', 'exp'].forEach(k => { a[k] += x[k]; }); return a; }, { checks: 0, prevented: 0, planned: 0, emer: 0, reqs: 0, exp: 0 });
+  const monthlyHTML = I.monthly.length ? `<div class="table-wrap" style="border:0"><table class="tbl imp-tbl"><thead><tr>
+      <th>เดือน</th><th class="w-bar">ตรวจ CA ก่อนงดจ่ายไฟ (ราย)</th><th class="r">หยุดงดจ่าย</th><th class="r">แผนดับไฟ</th><th class="r">ไฟดับฉุกเฉิน</th><th class="r">คำขอประชาชน</th><th class="r">ขยายผล</th></tr></thead><tbody>
+      ${I.monthly.slice().reverse().map(x => `<tr style="cursor:default"><td class="nowrap">${monthLabel(x.m)}</td>
+        <td><span class="mbar"><i style="width:${x.checks ? Math.max(2, x.checks / maxC * 100) : 0}%"></i></span><span class="num">${fmtN(x.checks)}</span></td>
+        <td class="r num ${x.prevented ? 'hit' : 'z'}">${fmtN(x.prevented)}</td><td class="r num ${x.planned ? '' : 'z'}">${fmtN(x.planned)}</td><td class="r num ${x.emer ? '' : 'z'}">${fmtN(x.emer)}</td>
+        <td class="r num ${x.reqs ? '' : 'z'}">${fmtN(x.reqs)}</td><td class="r num ${x.exp ? '' : 'z'}">${fmtN(x.exp)}</td></tr>`).join('')}
+      </tbody><tfoot><tr><td>รวม</td><td class="num">${fmtN(tot.checks)}</td><td class="r num">${fmtN(tot.prevented)}</td><td class="r num">${fmtN(tot.planned)}</td><td class="r num">${fmtN(tot.emer)}</td><td class="r num">${fmtN(tot.reqs)}</td><td class="r num">${fmtN(tot.exp)}</td></tr></tfoot></table></div>`
+    : '<p class="muted" style="margin:0">ยังไม่มีข้อมูลในช่วงนี้</p>';
+
+  const qrow = (label, n, d) => {
+    const v = pctOf(n, d);
+    return `<div class="q-row"><span>${label}</span><span class="q-bar"><i style="width:${v || 0}%" class="${v === null ? '' : v >= 90 ? 'good' : v >= 60 ? 'mid' : 'low'}"></i></span><b class="num">${v === null ? '–' : v + '%'}</b><small class="num">${fmtN(n)}/${fmtN(d)}</small></div>`;
+  };
+
+  const exRows = I.ex.list.map(e => `<tr style="cursor:default">
+      <td class="nowrap num">${esc(thDate(e.date))}</td>
+      <td><b style="font-weight:600">${esc(e.org)}</b><br><small class="muted">${esc(e.orgType || '')}</small></td>
+      <td><span class="badge ${e.activity === 'นำระบบไปใช้' ? 'ok' : e.activity === 'ศึกษาดูงาน' ? 'info' : 'gray'}">${esc(e.activity || '-')}</span></td>
+      <td class="r num">${e.people ? fmtN(e.people) : ''}</td>
+      <td class="muted ex-detail">${esc(e.detail || '')}</td>
+      <td>${e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener" class="btn sm quiet">${icon('ext')}เปิด</a>` : '<span class="faint">ไม่มี</span>'}</td>
+      <td class="acts">${canEdit() ? `<button class="icon-btn" data-xe="${esc(e.id)}" aria-label="แก้ไข">${icon('edit')}</button>` : ''}${isAdmin() ? `<button class="icon-btn" data-xd="${esc(e.id)}" aria-label="ลบ">${icon('trash')}</button>` : ''}</td></tr>`).join('');
+
+  view.innerHTML = `<div class="imp">
+    <div class="imp-bar">
+      <div class="seg" role="group" aria-label="ช่วงเวลา">${periods.map(p => `<button type="button" data-per="${p.k}" class="${p.k === per.k ? 'on-p' : ''}">${esc(p.label)}</button>`).join('')}</div>
+      <div class="toolbar"><button class="btn ghost" data-imp="print">${icon('printer')}พิมพ์รายงาน</button><button class="btn ghost" data-imp="xlsx">${icon('download')}ส่งออก Excel</button></div>
+    </div>
+    ${Api.isDemo() ? `<div class="banner amber">${icon('info')}<div class="grow"><b>ตัวเลขในโหมดทดลองมาจากข้อมูลสมมติ</b>ใช้ทดลองดูหน้ารายงานเท่านั้น ห้ามนำไปใช้เป็นผลงานจริง เมื่อเชื่อมต่อ Google Sheet แล้ว ตัวเลขจะมาจากการใช้งานจริงของสาขา</div></div>` : ''}
+    <section class="imp-hero" aria-label="ผลลัพธ์ที่วัดได้">
+      <div class="imp-hero-h"><h2>ผลลัพธ์ที่วัดได้จากการใช้งานจริง</h2><span>${esc(per.label)}${per.k === 'all' ? '' : ' (' + esc(thDate(per.from)) + ' – ' + esc(thDate(per.to < ymd() ? per.to : ymd())) + ')'}</span></div>
+      <div class="imp-kpis">${kpis}</div>
+      <p class="imp-note">ระบบนับจากบันทึกการทำงานจริงโดยอัตโนมัติ ไม่ต้องกรอกตัวเลขเพิ่ม การตัดสินใจขั้นสุดท้ายยังเป็นของผู้มีอำนาจตามระเบียบ</p>
+    </section>
+    <section class="panel"><div class="panel-h"><h2>การใช้งานจริงรายเดือน</h2><span class="sub">แสดงสูงสุด 24 เดือนล่าสุด</span></div><div class="panel-b">${monthlyHTML}</div></section>
+    <div class="two-col">
+      <section class="panel"><div class="panel-h"><h2>ทะเบียนผู้ป่วยและคุณภาพข้อมูล</h2><span class="sub">ข้อมูล ณ วันนี้</span></div><div class="panel-b">
+        <div class="imp-big"><b class="num">${fmtN(I.reg.active)}</b><span>ผู้ป่วยในทะเบียนที่ยังใช้งาน<br><small>เพิ่มในช่วงที่เลือก: ลงทะเบียนหน้างาน ${fmtN(I.reg.field)} ราย จากคำขอออนไลน์ ${fmtN(I.reg.online)} ราย</small></span></div>
+        <div class="q-rows">
+          ${qrow('มี CA สำหรับตรวจก่อนงดจ่ายไฟ', I.reg.ca, I.reg.active)}
+          ${qrow('มีเบอร์โทรติดต่อ', I.reg.phone, I.reg.active)}
+          ${qrow('มีพิกัดบ้านบนแผนที่', I.reg.geo, I.reg.active)}
+          ${qrow('สิทธิ์ยังไม่หมดอายุ', I.reg.valid, I.reg.active)}
+          ${qrow('บันทึกไฟสำรองที่บ้านแล้ว', I.reg.backup, I.reg.active)}
+        </div></div></section>
+      <section class="panel"><div class="panel-h"><h2>ช่องทางประชาชน</h2><span class="sub">${esc(per.label)}</span></div><div class="panel-b">
+        <div class="imp-big"><b class="num">${fmtN(I.pub.total)}</b><span>คำขอผ่าน QR และลิงก์<br><small>${I.pub.byType.map(x => esc(x.t) + ' ' + fmtN(x.n)).join(' / ')}</small></span></div>
+        <div class="sumgrid imp-sum">
+          <div><b class="num" style="color:var(--ok)">${fmtN(I.pub.approved)}</b><small>อนุมัติ</small></div>
+          <div><b class="num">${fmtN(I.pub.rejected)}</b><small>ปฏิเสธ</small></div>
+          <div><b class="num" style="color:var(--p3)">${fmtN(I.pub.pending)}</b><small>รอตรวจสอบ</small></div>
+          <div><b class="num">${I.pub.avgDays === null ? '–' : (Math.round(I.pub.avgDays * 10) / 10)}</b><small>วันเฉลี่ยที่ใช้ตรวจ</small></div>
+        </div>
+      </div></section>
+    </div>
+    <section class="panel" id="exp-panel"><div class="panel-h"><h2>การขยายผลและการศึกษาดูงาน</h2>${canEdit() ? `<button class="btn sm primary" data-imp="add">${icon('plus')}เพิ่มบันทึก</button>` : ''}</div><div class="panel-b">
+      <div class="ex-sum">
+        <div><b class="num">${fmtN(I.ex.list.length)}</b><small>ครั้ง</small></div>
+        <div><b class="num">${fmtN(I.ex.orgs)}</b><small>หน่วยงาน</small></div>
+        <div><b class="num">${fmtN(I.ex.adopted)}</b><small>หน่วยงานนำระบบไปใช้</small></div>
+        <div><b class="num">${fmtN(I.ex.people)}</b><small>ผู้เข้าร่วม (คน)</small></div>
+      </div>
+      ${I.ex.list.length ? `<div class="table-wrap" style="border:0"><table class="tbl ex-tbl"><thead><tr><th>วันที่</th><th>หน่วยงาน</th><th>กิจกรรม</th><th class="r">คน</th><th>รายละเอียด/ผลที่เกิดขึ้น</th><th>หลักฐาน</th><th></th></tr></thead><tbody>${exRows}</tbody></table></div>`
+        : `<div class="empty" style="padding:26px 10px"><div class="ico">${icon('share')}</div><b>ยังไม่มีบันทึกในช่วงนี้</b><p class="muted" style="margin:6px auto 0;max-width:520px">บันทึกทุกครั้งที่มีหน่วยงานมาศึกษาดูงาน ขอนำระบบไปใช้ หรือร่วมเครือข่ายข้อมูล แนบลิงก์ภาพถ่ายหรือหนังสือไว้เป็นหลักฐาน</p></div>`}
+    </div></section>
+  </div>`;
+
+  state.cleanup = () => { view.onclick = null; };
+  view.onclick = async (e) => {
+    const pb = e.target.closest('[data-per]');
+    if (pb) { state.impactPer = pb.dataset.per; renderImpact(view); return; }
+    const ab = e.target.closest('[data-imp]');
+    if (ab) {
+      if (ab.dataset.imp === 'add') openExpansionForm(null, () => renderImpact(view));
+      if (ab.dataset.imp === 'print') printImpact(I);
+      if (ab.dataset.imp === 'xlsx') exportImpact(I);
+      return;
+    }
+    const ed = e.target.closest('[data-xe]');
+    if (ed) { openExpansionForm((state.expansion || []).find(x => x.id === ed.dataset.xe), () => renderImpact(view)); return; }
+    const del = e.target.closest('[data-xd]');
+    if (del) {
+      const rec = (state.expansion || []).find(x => x.id === del.dataset.xd);
+      if (!rec || !(await confirmDialog({ title: 'ลบบันทึกการขยายผล', message: 'ต้องการลบบันทึก <b>' + esc(rec.org) + '</b> ใช่หรือไม่', ok: 'ลบบันทึก', danger: true }))) return;
+      try {
+        await withBusy('กำลังลบ…', () => Api.call('deleteExpansion', { id: rec.id }));
+        state.expansion = state.expansion.filter(x => x.id !== rec.id);
+        toast('ลบบันทึกแล้ว'); renderImpact(view);
+      } catch (err) { toast(upgradeMsg(err), 'err'); }
+    }
+  };
+
+  if (loading && !state.statsLoading) {
+    state.statsLoading = true;
+    Api.call('getStats').then(st => { state.stats = st; }).catch(err => {
+      state.stats = { months: {}, since: '', error: /ไม่รู้จักคำสั่ง/.test(err.message) ? 'อัปเดต Code.gs เป็นเวอร์ชัน 2.1 เพื่อดูสถิตินี้' : err.message };
+    }).finally(() => {
+      state.statsLoading = false;
+      if (state.route.page === 'impact' && $('.imp', view)) renderImpact(view);
+    });
+  }
+}
+function upgradeMsg(err) {
+  return /ไม่รู้จักคำสั่ง/.test(err.message) ? 'ต้องอัปเดต Code.gs เป็นเวอร์ชัน 2.1 ก่อน (ดูวิธีใน README)' : err.message;
+}
+
+function openExpansionForm(orig, done) {
+  const e = orig || { date: ymd(), orgType: EXP_ORG_TYPES[0], activity: EXP_ACTIVITIES[0] };
+  const m = openModal({
+    title: orig ? 'แก้ไขบันทึกการขยายผล' : 'เพิ่มบันทึกการขยายผล', size: 'lg', backdropClose: false,
+    body: `<div class="grid-2">
+      <div class="field"><label for="x-date">วันที่ <span class="req">*</span></label><input class="input" type="date" id="x-date" value="${esc(e.date || '')}"></div>
+      <div class="field"><label for="x-act">กิจกรรม</label><select class="select" id="x-act">${optionList(EXP_ACTIVITIES, e.activity)}</select></div>
+      <div class="field span-2"><label for="x-org">หน่วยงาน <span class="req">*</span></label><input class="input" id="x-org" value="${esc(e.org || '')}" placeholder="เช่น กฟภ. สาขา... / รพ.สต. ... / อบต. ..." autofocus></div>
+      <div class="field"><label for="x-type">ประเภทหน่วยงาน</label><select class="select" id="x-type">${optionList(EXP_ORG_TYPES, e.orgType)}</select></div>
+      <div class="field"><label for="x-people">จำนวนผู้เข้าร่วม (คน)</label><input class="input num" type="number" min="0" id="x-people" value="${esc(e.people || '')}"></div>
+      <div class="field span-2"><label for="x-detail">รายละเอียด/ผลที่เกิดขึ้น</label><textarea class="textarea" id="x-detail" placeholder="เช่น ดูการตรวจ CA ก่อนงดจ่ายไฟ และขอชุดติดตั้งไปใช้ที่สาขา">${esc(e.detail || '')}</textarea></div>
+      <div class="field span-2"><label for="x-link">ลิงก์หลักฐาน</label><input class="input" type="url" id="x-link" value="${esc(e.link || '')}" placeholder="https://drive.google.com/..."><span class="hint">เช่น โฟลเดอร์ภาพถ่าย หนังสือขอศึกษาดูงาน หรือหนังสือขอบคุณใน Google Drive</span></div>
+    </div>`,
+    footer: `<button class="btn ghost" data-close>ยกเลิก</button><button class="btn primary" data-save>${icon('check')}บันทึก</button>`
+  });
+  $('[data-save]', m.el).addEventListener('click', async () => {
+    const rec = {
+      id: orig ? orig.id : '', date: $('#x-date', m.el).value, org: $('#x-org', m.el).value.trim(), orgType: $('#x-type', m.el).value,
+      activity: $('#x-act', m.el).value, people: $('#x-people', m.el).value.trim(), detail: $('#x-detail', m.el).value.trim(), link: $('#x-link', m.el).value.trim()
+    };
+    if (!rec.org) { toast('กรุณากรอกชื่อหน่วยงาน', 'err'); $('#x-org', m.el).focus(); return; }
+    if (!rec.date) { toast('กรุณาระบุวันที่', 'err'); return; }
+    if (rec.link && !/^https?:\/\//i.test(rec.link)) { toast('ลิงก์หลักฐานต้องขึ้นต้นด้วย https://', 'err'); return; }
+    try {
+      const saved = await withBusy('กำลังบันทึก…', () => Api.call('saveExpansion', { record: rec }));
+      state.expansion = (state.expansion || []).filter(x => x.id !== saved.id).concat([saved]);
+      m.close(); toast(orig ? 'บันทึกการแก้ไขแล้ว' : 'เพิ่มบันทึกแล้ว'); done && done();
+    } catch (err) { toast(upgradeMsg(err), 'err'); }
+  });
+}
+
+function impactSummaryRows(I) {
+  const s = state.settings;
+  const p = (n, d) => (d ? Math.round(n / d * 100) + '%' : '-');
+  return [
+    { 'ตัวชี้วัด': 'ครั้งที่ระบบหยุดการงดจ่ายไฟบ้านผู้ป่วย', 'ผล': I.statsOk ? I.chk.stop + I.chk.hold : '-', 'รายละเอียด': 'ตรวจ CA ' + I.chk.checks + ' ราย ห้ามงดจ่าย ' + I.chk.stop + ' ส่งพิจารณา ' + I.chk.hold + ' (ไฟล์ ' + I.chk.batches + ' รายการ)' },
+    { 'ตัวชี้วัด': 'แผนดับไฟที่ประเมินบ้านผู้ป่วยก่อนอนุมัติ', 'ผล': p(I.plan.approved, I.plan.total), 'รายละเอียด': I.plan.approved + ' จาก ' + I.plan.total + ' แผน' },
+    { 'ตัวชี้วัด': 'บ้านผู้ป่วยได้รับแจ้งก่อนดับไฟตามแผน', 'ผล': p(I.plan.notified, I.plan.houses), 'รายละเอียด': I.plan.notified + ' จาก ' + I.plan.houses + ' หลัง แจ้งล่วงหน้าอย่างน้อย ' + s.noticeDays + ' วัน ' + p(I.plan.advance, I.plan.houses) },
+    { 'ตัวชี้วัด': 'เวลาเฉลี่ยจ่ายไฟคืนเมื่อไฟดับฉุกเฉิน', 'ผล': I.em.avg === null ? '-' : fmtMin(I.em.avg), 'รายละเอียด': I.em.total + ' เหตุ บ้านผู้ป่วย ' + I.em.houses + ' หลัง ส่งความช่วยเหลือ ' + I.em.helped + ' หลัง ยืนยันหลังจ่ายไฟคืน ' + I.em.followed + ' หลัง' },
+    { 'ตัวชี้วัด': 'ผู้ป่วยในทะเบียนที่ยังใช้งาน (ณ วันนี้)', 'ผล': I.reg.active, 'รายละเอียด': 'มี CA ' + p(I.reg.ca, I.reg.active) + ' มีเบอร์โทร ' + p(I.reg.phone, I.reg.active) + ' มีพิกัด ' + p(I.reg.geo, I.reg.active) + ' สิทธิ์ยังไม่หมดอายุ ' + p(I.reg.valid, I.reg.active) },
+    { 'ตัวชี้วัด': 'รายชื่อใหม่จากหน้างานและช่องทางออนไลน์', 'ผล': I.reg.field + I.reg.online, 'รายละเอียด': 'ลงทะเบียนหน้างาน ' + I.reg.field + ' ราย คำขอออนไลน์ ' + I.reg.online + ' ราย' },
+    { 'ตัวชี้วัด': 'คำขอจากประชาชน', 'ผล': I.pub.total, 'รายละเอียด': 'อนุมัติ ' + I.pub.approved + ' ปฏิเสธ ' + I.pub.rejected + ' รอตรวจ ' + I.pub.pending + (I.pub.avgDays === null ? '' : ' ใช้เวลาตรวจเฉลี่ย ' + Math.round(I.pub.avgDays * 10) / 10 + ' วัน') },
+    { 'ตัวชี้วัด': 'การขยายผลและการศึกษาดูงาน', 'ผล': I.ex.list.length, 'รายละเอียด': I.ex.orgs + ' หน่วยงาน นำระบบไปใช้ ' + I.ex.adopted + ' หน่วยงาน ผู้เข้าร่วม ' + I.ex.people + ' คน' }
+  ];
+}
+function impactMonthlyRows(I) {
+  return I.monthly.map(x => ({ 'เดือน': monthLabel(x.m), 'ตรวจ CA ก่อนงดจ่ายไฟ (ราย)': x.checks, 'หยุดการงดจ่ายไฟ (ครั้ง)': x.prevented, 'แผนดับไฟ': x.planned, 'ไฟดับฉุกเฉิน': x.emer, 'คำขอประชาชน': x.reqs, 'บันทึกการขยายผล': x.exp }));
+}
+function impactExpansionRows(I) {
+  return I.ex.list.map(e => ({ 'วันที่': e.date, 'หน่วยงาน': e.org, 'ประเภทหน่วยงาน': e.orgType, 'กิจกรรม': e.activity, 'จำนวนผู้เข้าร่วม (คน)': e.people, 'รายละเอียด/ผลที่เกิดขึ้น': e.detail, 'ลิงก์หลักฐาน': e.link }));
+}
+function tableOf(rows, fallback) {
+  if (!rows.length) return '<p>' + esc(fallback || 'ไม่มีข้อมูล') + '</p>';
+  const h = Object.keys(rows[0]);
+  return '<table><thead><tr>' + h.map(k => '<th>' + esc(k) + '</th>').join('') + '</tr></thead><tbody>' +
+    rows.map(r => '<tr>' + h.map(k => '<td>' + esc(r[k]) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+}
+function printImpact(I) {
+  const s = state.settings;
+  const meta = esc(s.officeName) + ' &nbsp; ช่วง: ' + esc(I.per.label) + ' &nbsp; พิมพ์เมื่อ ' + esc(thDate(new Date(), true)) + (Api.isDemo() ? ' &nbsp; <b>(ข้อมูลสมมติจากโหมดทดลอง)</b>' : '');
+  printDoc('รายงานผลลัพธ์ระบบไฟฟ้าเพื่อชีวิต', meta,
+    tableOf(impactSummaryRows(I)) +
+    '<h2 style="font-size:15px;margin:16px 0 6px">การใช้งานจริงรายเดือน</h2>' + tableOf(impactMonthlyRows(I), 'ยังไม่มีข้อมูลในช่วงนี้') +
+    '<h2 style="font-size:15px;margin:16px 0 6px">การขยายผลและการศึกษาดูงาน</h2>' + tableOf(impactExpansionRows(I), 'ยังไม่มีบันทึกในช่วงนี้'));
+}
+function exportImpact(I) {
+  const sum = impactSummaryRows(I), mon = impactMonthlyRows(I), ex = impactExpansionRows(I);
+  exportXLSX('ผลลัพธ์ไฟฟ้าเพื่อชีวิต_' + ymd() + '.xlsx', [
+    { name: 'สรุปผลลัพธ์', rows: sum, header: ['ตัวชี้วัด', 'ผล', 'รายละเอียด'], widths: { 'ตัวชี้วัด': 40, 'ผล': 12, 'รายละเอียด': 70 } },
+    { name: 'รายเดือน', rows: mon, header: Object.keys(mon[0] || { 'เดือน': '' }) },
+    { name: 'การขยายผล', rows: ex, header: ['วันที่', 'หน่วยงาน', 'ประเภทหน่วยงาน', 'กิจกรรม', 'จำนวนผู้เข้าร่วม (คน)', 'รายละเอียด/ผลที่เกิดขึ้น', 'ลิงก์หลักฐาน'], widths: { 'หน่วยงาน': 30, 'รายละเอียด/ผลที่เกิดขึ้น': 50, 'ลิงก์หลักฐาน': 40 } }
+  ]);
 }
 
 </script>
