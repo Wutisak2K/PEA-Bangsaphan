@@ -872,6 +872,32 @@ ol.restore .cd.bad{color:var(--p4)}
 }
 .ex-tbl td:nth-child(2){min-width:170px}
 
+/* =================== v2.2: คู่มือและทัวร์แนะนำ =================== */
+.help-steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;line-height:1.6}
+.help-steps b{font-weight:600}
+.help-page{display:flex;flex-direction:column;gap:18px}
+.help-hero{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding:20px 24px;border-radius:var(--r-xl);background:var(--purple-50,#F4EEF9);border:1px solid var(--purple-100)}
+.help-hero h2{font-size:19px;margin:0 0 4px;color:var(--plum)}
+.help-hero p{margin:0;color:var(--ink-2)}
+.help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.help-card .panel-h h2{display:flex;align-items:center;gap:10px}
+.hc-ico{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--purple-50,#F4EEF9);color:var(--purple)}
+.hc-ico svg{width:18px;height:18px}
+.help-drawer .toolbar{flex-wrap:wrap}
+@media (max-width:1023px){.help-grid{grid-template-columns:minmax(0,1fr)}}
+.tour{position:fixed;inset:0;z-index:4000}
+.tour-spot{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(26,10,38,.62);transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease;pointer-events:none;outline:2px solid var(--amber);outline-offset:2px}
+.tour.no-target .tour-spot{left:50%;top:50%;width:0;height:0;outline:0}
+.tour-card{position:fixed;background:var(--surface);border-radius:16px;padding:18px 20px 14px;box-shadow:var(--shadow-pop);max-width:calc(100vw - 24px);outline:0}
+.tour.no-target .tour-card{left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 24px))}
+.tour-count{font-size:13px;color:var(--purple-600);font-weight:600;margin-bottom:4px}
+.tour-card h3{font-size:18px;margin:0 0 6px;color:var(--plum)}
+.tour-card p{margin:0 0 14px;line-height:1.6;color:var(--ink-2)}
+.tour-foot{display:flex;align-items:center;gap:8px}
+.tour-foot .grow{flex:1}
+@media (prefers-reduced-motion:reduce){.tour-spot{transition:none}}
+@media print{.tour{display:none}}
+
 </style>
 </head>
 <body>
@@ -892,7 +918,7 @@ ol.restore .cd.bad{color:var(--p4)}
    --------------------------------------------------------------------- */
 const CONFIG = {
   API_URL: String(window.PEA_API_URL || '').trim(), // ตั้งค่าที่บรรทัดบนสุดของไฟล์ index.html
-  VERSION: '2.1.0'
+  VERSION: '2.2.0'
 };
 
 const DEFAULT_SETTINGS = {
@@ -915,7 +941,8 @@ const DEFAULT_SETTINGS = {
   arrearsLimit: 3,        // ค้างชำระครบกี่เดือนจึงเข้าเกณฑ์พิจารณายกเลิกสิทธิ์ (เกณฑ์ กฟภ. = 3 เดือน)
   emergencyPhone: '1669',
   publicEnabled: true,
-  alertEmails: '',       // อีเมลผู้รับสรุปงานอัตโนมัติ (ใช้เมื่อเพิ่ม Automation.gs)
+  alertEmails: '',
+  manualUrl: '',         // ลิงก์คู่มือการใช้งานฉบับเต็ม (แสดงในหน้า คู่มือและวิธีใช้)       // อีเมลผู้รับสรุปงานอัตโนมัติ (ใช้เมื่อเพิ่ม Automation.gs)
   mapCenter: [11.2128, 99.5103],
   mapZoom: 11
 };
@@ -1215,6 +1242,9 @@ const ICONS = {
   timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/>',
   hospital: '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M12 9v6M9 12h6"/>',
   heart: '<path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.8 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.4 0 5.6 3.3 4.4 6.7C19.5 15.4 12 20 12 20z"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17h.01"/>',
+  book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5"/>',
+  play: '<path d="M7 4.5v15l12-7.5z"/>',
   trend: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
   share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
@@ -1806,6 +1836,7 @@ function applySettings(raw) {
     if (typeof raw.publicEnabled === 'boolean') s.publicEnabled = raw.publicEnabled;
     if (typeof raw.alertEmails === 'string') s.alertEmails = raw.alertEmails.trim();
     if (typeof raw.appUrl === 'string') s.appUrl = raw.appUrl.trim();
+    if (typeof raw.manualUrl === 'string') s.manualUrl = raw.manualUrl.trim();
     if (Array.isArray(raw.mapCenter) && raw.mapCenter.length === 2 && raw.mapCenter.every(x => isFinite(parseFloat(x)))) s.mapCenter = raw.mapCenter.map(Number);
     if (isFinite(parseInt(raw.mapZoom, 10))) s.mapZoom = parseInt(raw.mapZoom, 10);
   }
@@ -1854,7 +1885,8 @@ const ROUTES = {
   requests: { title: 'คำขอจากประชาชน', icon: 'inbox', render: (v, r) => renderRequests(v, r) },
   impact: { title: 'ผลลัพธ์และการขยายผล', icon: 'trend', render: (v, r) => renderImpact(v, r) },
   import: { title: 'นำเข้า Excel', icon: 'upload', render: (v, r) => { impReset(); renderImport(v, r); }, min: 3 },
-  settings: { title: 'ตั้งค่า', icon: 'settings', render: (v, r) => renderSettings(v, r) }
+  settings: { title: 'ตั้งค่า', icon: 'settings', render: (v, r) => renderSettings(v, r) },
+  help: { title: 'คู่มือและวิธีใช้', icon: 'book', render: (v, r) => renderHelp(v, r) }
 };
 function parseHash() {
   const h = (location.hash || '').replace(/^#\/?/, '');
@@ -1887,6 +1919,7 @@ function route() {
   view.innerHTML = '';
   window.scrollTo(0, 0);
   def.render(view, r);
+  if (r.page === 'dashboard') maybeAutoTour();
 }
 function setTitle(title, sub) {
   const t = $('#page-title');
@@ -1923,6 +1956,7 @@ function renderShell() {
         <div class="group admin-only">ผู้ดูแลระบบ</div>
         <span class="admin-only">${navItem('import')}</span>
         ${navItem('settings')}
+        ${navItem('help')}
       </nav>
       <div class="rail-foot">
         <span class="avatar" id="rail-avatar"></span>
@@ -1935,6 +1969,7 @@ function renderShell() {
         <div class="page-title" id="page-title"></div>
         <div class="top-actions">
           <span id="mode-pill"></span>
+          <button class="icon-btn bordered" id="help-btn" data-act="help" title="วิธีใช้หน้านี้" aria-label="วิธีใช้หน้านี้">${icon('help')}</button>
           <button class="icon-btn bordered" data-act="sync" title="โหลดข้อมูลล่าสุด" aria-label="โหลดข้อมูลล่าสุด">${icon('refresh')}</button>
         </div>
       </header>
@@ -1981,6 +2016,7 @@ async function onShellClick(e) {
   if (act === 'logout') logout();
   if (act === 'sync') syncNow(b);
   if (act === 'more') openMoreMenu();
+  if (act === 'help') openPageHelp();
 }
 async function syncNow(btn) {
   if (btn) btn.classList.add('spin');
@@ -2002,6 +2038,7 @@ function openMoreMenu() {
       <a href="#/impact" data-close><span class="ico">${icon('trend')}</span><span><b>ผลลัพธ์และการขยายผล</b><small>ตัวเลขผลงาน และบันทึกการศึกษาดูงาน</small></span></a>
       ${isAdmin() ? `<a href="#/import" data-close><span class="ico">${icon('upload')}</span><span><b>นำเข้าข้อมูลจาก Excel</b><small>เพิ่มหรืออัปเดตรายชื่อจากไฟล์</small></span></a>` : ''}
       <a href="#/settings" data-close><span class="ico">${icon('settings')}</span><span><b>ตั้งค่า</b><small>${isAdmin() ? 'การเชื่อมต่อ ผู้ใช้ ประเภทเครื่องมือ' : 'เปลี่ยนรหัสผ่าน'}</small></span></a>
+      <a href="#/help" data-close><span class="ico">${icon('book')}</span><span><b>คู่มือและวิธีใช้</b><small>วิธีทำงานหลัก และทัวร์แนะนำ</small></span></a>
       <a href="#" data-x="sync"><span class="ico">${icon('refresh')}</span><span><b>โหลดข้อมูลล่าสุด</b><small>${state.lastSync ? 'ล่าสุด ' + state.lastSync.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.' : ''}</small></span></a>
       <a href="#" data-x="logout"><span class="ico" style="background:var(--err-bg);color:var(--err)">${icon('logout')}</span><span><b>ออกจากระบบ</b></span></a>
     </div>`
@@ -3571,9 +3608,13 @@ function downloadTemplate() {
 
 function cellStr(v) {
   if (v === null || v === undefined) return '';
-  if (typeof v === 'number') return Number.isInteger(v) ? String(v) : String(v);
+  if (typeof v === 'number') return String(v);
   if (v instanceof Date) return ymd(v);
-  return String(v).replace(/ /g, ' ').trim();
+  return String(v)
+    .replace(/[\u00a0\u3000]/g, ' ')
+    .replace(/[\u200b-\u200d\u2060\ufeff]/g, '') // อักขระมองไม่เห็นจาก Word/PDF
+    .replace(/\u0e4d\u0e32/g, '\u0e33')            // "ํา" (นิคหิต+สระอา) จากไฟล์ที่แปลงมาจาก PDF → "ำ"
+    .trim();
 }
 
 async function impReadFile(file) {
@@ -3869,7 +3910,7 @@ function settingsPayload() {
     officeName: s.officeName, officePhone: s.officePhone || '', defaultAmphoe: s.defaultAmphoe, defaultProvince: s.defaultProvince, tambons: s.tambons.slice(),
     equipment: clone(s.equipment), mapCenter: s.mapCenter.slice(), mapZoom: s.mapZoom,
     noticeDays: s.noticeDays, powerBoxCount: s.powerBoxCount, arrearsLimit: s.arrearsLimit, emergencyPhone: s.emergencyPhone, publicEnabled: s.publicEnabled,
-    alertEmails: s.alertEmails || '',
+    alertEmails: s.alertEmails || '', manualUrl: s.manualUrl || '',
     // ลิงก์หน้าเว็บ ใช้ในอีเมลสรุปงานอัตโนมัติ (บันทึกเมื่อเปิดจาก https เช่น GitHub Pages)
     appUrl: /^https:\/\//.test(location.href) ? location.href.split('#')[0] : (s.appUrl || '')
   };
@@ -3994,6 +4035,8 @@ function setGeneral(body) {
       <div class="field"><label for="g-lng">ลองจิจูด</label><input class="input num" id="g-lng" inputmode="decimal" value="${esc(s.mapCenter[1])}"></div>
       <div class="field"><label for="g-zoom">ระดับการซูม (8–16)</label><input class="input num" id="g-zoom" type="number" min="8" max="16" value="${esc(s.mapZoom)}"></div>
     </div>
+    <h3 style="font-size:16px;margin:22px 0 10px">คู่มือการใช้งาน</h3>
+    <div class="field"><label for="g-manual">ลิงก์คู่มือการใช้งานฉบับเต็ม</label><input class="input" id="g-manual" type="url" value="${esc(s.manualUrl || '')}" placeholder="https://..." spellcheck="false"><span class="hint">แสดงเป็นปุ่ม "เปิดคู่มือฉบับเต็ม" ในหน้าคู่มือและวิธีใช้ ใช้ลิงก์ที่เจ้าหน้าที่ทุกคนเปิดได้ เช่น ไฟล์ PDF ใน Google Drive ที่แชร์ให้ทุกคนที่มีลิงก์</span></div>
     <div class="toolbar" style="margin-top:18px"><button class="btn primary" id="g-save">${icon('check')}บันทึกการตั้งค่า</button></div>
   </div></section>`;
   const tagBox = $('#g-tags', body);
@@ -4014,11 +4057,14 @@ function setGeneral(body) {
     if (pending && !tambons.includes(pending)) tambons.push(pending);
     const la = parseFloat($('#g-lat', body).value), ln = parseFloat($('#g-lng', body).value);
     if (!isFinite(la) || !isFinite(ln)) { toast('พิกัดจุดกึ่งกลางแผนที่ไม่ถูกต้อง', 'err'); return; }
+    const manual = $('#g-manual', body).value.trim();
+    if (manual && !/^https:\/\//i.test(manual)) { toast('ลิงก์คู่มือต้องขึ้นต้นด้วย https://', 'err'); return; }
     const next = Object.assign(settingsPayload(), {
       officeName: $('#g-office', body).value.trim() || DEFAULT_SETTINGS.officeName,
       officePhone: $('#g-phone', body).value.trim(),
       defaultAmphoe: $('#g-amphoe', body).value.trim(), defaultProvince: normProvince($('#g-prov', body).value),
-      tambons, mapCenter: [la, ln], mapZoom: Math.min(16, Math.max(8, parseInt($('#g-zoom', body).value, 10) || 11))
+      tambons, mapCenter: [la, ln], mapZoom: Math.min(16, Math.max(8, parseInt($('#g-zoom', body).value, 10) || 11)),
+      manualUrl: manual
     });
     saveSettingsObj(next);
   });
@@ -5305,6 +5351,193 @@ function exportImpact(I) {
     { name: 'รายเดือน', rows: mon, header: Object.keys(mon[0] || { 'เดือน': '' }) },
     { name: 'การขยายผล', rows: ex, header: ['วันที่', 'หน่วยงาน', 'ประเภทหน่วยงาน', 'กิจกรรม', 'จำนวนผู้เข้าร่วม (คน)', 'รายละเอียด/ผลที่เกิดขึ้น', 'ลิงก์หลักฐาน'], widths: { 'หน่วยงาน': 30, 'รายละเอียด/ผลที่เกิดขึ้น': 50, 'ลิงก์หลักฐาน': 40 } }
   ]);
+}
+
+/* =====================================================================
+   คู่มือในระบบ: หน้า "คู่มือและวิธีใช้" ปุ่ม ? ประจำหน้า และทัวร์แนะนำครั้งแรก
+   ===================================================================== */
+const HELP = {
+  dashboard: {
+    title: 'ภาพรวม', lead: 'ดูจำนวนบ้านผู้ป่วย ความพร้อมเมื่อไฟดับ และงานที่ค้างอยู่ คลิกตัวเลขใดก็ได้เพื่อเปิดรายชื่อ',
+    steps: ['ทุกเช้าดูส่วน "ต้องติดตาม" ก่อน แล้วกดเข้าไปแก้ทีละเรื่อง', 'ถ้ากรอบ "ความพร้อมเมื่อไฟดับ" เป็นสีแดง แปลว่าบ้านที่ทนไฟดับได้ไม่ถึง 1 ชั่วโมงมีมากกว่าไฟสำรองที่สาขามี', 'ใช้ปุ่มลัดด้านบนเพื่อตรวจ CA วางแผนดับไฟ หรือแจ้งไฟดับฉุกเฉิน']
+  },
+  check: {
+    title: 'ตรวจก่อนงดจ่ายไฟ', lead: 'ตรวจ CA ทุกบ้านก่อนงดจ่ายไฟทุกครั้ง ระบบบอกว่ามีผู้ป่วยหรือไม่ และต้องทำอะไรต่อ',
+    steps: ['ใส่ CA จากใบแจ้งหนี้ เลือกจำนวนเดือนที่ค้างถ้าทราบ แล้วกด "ตรวจสอบ"', 'ทำตามขั้นตอนในกรอบผลตรวจ', 'มีรายชื่อหลายราย ใช้แท็บ "ตรวจทั้งรายการ" แล้วดาวน์โหลดไฟล์ผลตรวจส่งชุดงดจ่ายไฟ', 'พบผู้ป่วยที่บ้านแต่ไม่มีในทะเบียน กด "ลงทะเบียนหน้างาน (พบผู้ป่วย)" ทันที'],
+    table: [['ห้ามงดจ่ายไฟ', 'มีผู้ป่วยในทะเบียน ไม่งดจ่ายไฟ ถ้างดอยู่ให้ต่อไฟคืนทันที'], ['ห้ามงดจ่ายไฟ จนกว่าผู้มีอำนาจจะพิจารณา', 'ค้างชำระถึงเกณฑ์ ส่งหัวหน้าพิจารณาก่อนทุกครั้ง'], ['ระงับการงดจ่ายไฟไว้ก่อน', 'สิทธิ์หมดอายุหรือไม่มีวันลงทะเบียน ห้ามงดหน้างาน ส่งหัวหน้า'], ['มีประวัติในทะเบียน', 'สถานะไม่ใช่ "ใช้งาน" ตรวจหน้างานก่อน'], ['ไม่พบในทะเบียน', 'สังเกตหรือสอบถามหน้างานก่อนงดจ่ายไฟเสมอ']]
+  },
+  outages: {
+    title: 'ดับไฟและจ่ายไฟคืน', lead: 'ดับไฟตามแผน: ประเมินก่อนอนุมัติและแจ้งผู้ป่วย ไฟดับฉุกเฉิน: นับถอยหลังรายบ้านและจัดลำดับจ่ายไฟคืน',
+    steps: ['แผนดับไฟ: กด "วางแผนดับไฟ" ใส่วันเวลาและพื้นที่ ดูผลประเมิน แล้วให้ผู้มีอำนาจกด "อนุมัติให้ดับไฟ"', 'โทรแจ้งบ้านผู้ป่วยตามลำดับในรายการ แล้วบันทึกผลเป็น "แจ้งแล้ว" หรือ "ติดต่อไม่ได้"', 'ไฟดับฉุกเฉิน: กด "แจ้งไฟดับฉุกเฉิน" เลือกพื้นที่ แล้วกด "เริ่มติดตามไฟดับ"', 'โทรหาบ้านที่เวลาเหลือน้อยก่อน เลือกการช่วยเหลือ เมื่อไฟกลับกด "จ่ายไฟคืนแล้ว" แล้วโทรยืนยันทุกหลัง']
+  },
+  patients: {
+    title: 'ทะเบียนผู้ป่วย', lead: 'ข้อมูลที่สำคัญที่สุดคือ CA เครื่องมือแพทย์ เบอร์โทร และวันลงทะเบียนสิทธิ์',
+    steps: ['กด "เพิ่มผู้ป่วย" หรือกดชื่อแล้วกด "แก้ไข"', 'ใส่ไฟสำรองที่บ้าน ระบบคำนวณเวลาที่ทนไฟดับได้ให้', 'ต่ออายุสิทธิ์แล้ว ให้แก้ "วันที่ลงทะเบียน / ต่ออายุล่าสุด"', 'ใช้ตัวกรอง "ต้องติดตาม" หารายที่ข้อมูลยังขาด', 'ผู้ป่วยย้ายออกหรือเสียชีวิต ให้เปลี่ยนสถานะแทนการลบ']
+  },
+  map: {
+    title: 'แผนที่', lead: 'ดูตำแหน่งบ้านผู้ป่วย สีหมุดตามระดับความเสี่ยง',
+    steps: ['กรองตามตำบล เครื่องมือแพทย์ หรือระดับความเสี่ยง', 'กดหมุดเพื่อโทรหรือนำทางไปบ้าน', 'บ้านที่ยังไม่มีพิกัด ไปปักหมุดได้ในข้อมูลผู้ป่วย']
+  },
+  requests: {
+    title: 'คำขอจากประชาชน', lead: 'คำขอลงทะเบียน ต่ออายุสิทธิ์ และแจ้งยกเลิก ที่ส่งผ่าน QR หรือลิงก์ ต้องตรวจก่อนเข้าทะเบียนเสมอ',
+    steps: ['ดูแท็บ "รอตรวจสอบ" และป้ายว่าตรงกับผู้ป่วยในทะเบียนหรือไม่', 'ตรวจเอกสารตามระเบียบ แล้วกดปุ่มอนุมัติตามประเภทคำขอ', 'ไม่ผ่าน กด "ไม่อนุมัติ" ใส่เหตุผล แล้วโทรแจ้งผู้ส่ง']
+  },
+  impact: {
+    title: 'ผลลัพธ์และการขยายผล', lead: 'ตัวเลขผลงานที่ระบบนับจากการใช้งานจริง ไม่ต้องกรอกเอง',
+    steps: ['เลือกช่วงเวลาที่ต้องการด้านบน', 'กด "พิมพ์รายงาน" หรือ "ส่งออก Excel" เพื่อแนบรายงาน', 'มีหน่วยงานมาศึกษาดูงานหรือขอนำระบบไปใช้ กด "เพิ่มบันทึก" พร้อมลิงก์หลักฐาน']
+  },
+  import: {
+    title: 'นำเข้า Excel', lead: 'ใช้แบบฟอร์มสำรวจผู้ป่วยเดิมได้เลย ระบบหาแถวหัวตารางและจับคู่คอลัมน์ให้',
+    steps: ['ลากไฟล์มาวาง แล้วตรวจการจับคู่คอลัมน์', 'เลือก "อัปเดตรายเดิม และเพิ่มรายใหม่" (อย่าเลือก "แทนที่ข้อมูลทั้งหมด")', 'ดูตัวกรอง "มีข้อควรตรวจสอบ" แล้วกดนำเข้า', 'นำเข้าผิด ใช้ประวัติเวอร์ชันของ Google Sheet ย้อนกลับได้']
+  },
+  settings: {
+    title: 'ตั้งค่า', lead: 'ผู้ใช้ทุกคนเปลี่ยนรหัสผ่านได้ที่ "บัญชีของฉัน" แท็บอื่นสำหรับผู้ดูแลระบบ',
+    steps: ['เกณฑ์การตัดสินใจ: เวลาที่เครื่องมือแต่ละแบบทนไฟดับได้ จำนวนวันแจ้งล่วงหน้า และไฟสำรองของสาขา', 'ผู้ใช้งาน: เพิ่มผู้ใช้ เลือกสิทธิ์ ตั้งรหัสผ่านใหม่ให้ผู้ที่ลืม', 'ขยายผลและระบบอัตโนมัติ: ไฟล์เกณฑ์สำหรับสาขาอื่น และอีเมลสรุปงาน']
+  }
+};
+HELP.help = { title: 'คู่มือและวิธีใช้', lead: 'รวมวิธีทำงานหลักทุกเรื่อง กดปุ่ม ? มุมขวาบนในหน้าอื่น เพื่อดูวิธีใช้เฉพาะหน้านั้น', steps: [] };
+
+function helpBlockHTML(t) {
+  return `<p class="muted" style="margin:0 0 12px">${esc(t.lead)}</p>
+    ${t.steps.length ? `<ol class="help-steps">${t.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
+    ${t.table ? `<div class="table-wrap" style="border:0;margin-top:12px"><table class="tbl"><thead><tr><th>ผลตรวจ</th><th>ต้องทำ</th></tr></thead><tbody>${t.table.map(r => `<tr style="cursor:default"><td><b style="font-weight:600">${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
+}
+
+function openPageHelp() {
+  const page = (state.route && state.route.page) || 'dashboard';
+  const t = HELP[page] || HELP.dashboard;
+  const d = openDrawer(`<div class="detail-h"><h2>${esc(t.title)}</h2><div class="sub"><span class="badge info">วิธีใช้หน้านี้</span></div></div>
+    <div class="detail-sec help-drawer">${helpBlockHTML(t)}
+      <div class="toolbar" style="margin-top:18px">
+        <a class="btn ghost" href="#/help" data-close>${icon('book')}คู่มือทั้งหมด</a>
+        <button class="btn quiet" type="button" data-tour>${icon('play')}ดูทัวร์แนะนำ</button>
+      </div></div>`);
+  $('[data-tour]', d.el).addEventListener('click', () => { d.close(); location.hash = '#/dashboard'; setTimeout(() => startTour(true), 350); });
+}
+
+const HELP_TASKS = [
+  { k: 'check', ic: 'plug', t: 'ก่อนงดจ่ายไฟ', min: 1 },
+  { k: 'outages', ic: 'calendar', t: 'ดับไฟตามแผน และไฟดับฉุกเฉิน', min: 1 },
+  { k: 'patients', ic: 'users', t: 'ดูแลทะเบียนผู้ป่วย', min: 1 },
+  { k: 'requests', ic: 'inbox', t: 'คำขอจากประชาชน', min: 2 },
+  { k: 'impact', ic: 'trend', t: 'รายงานผลลัพธ์', min: 1 },
+  { k: 'import', ic: 'upload', t: 'นำเข้ารายชื่อจาก Excel', min: 3 },
+  { k: 'settings', ic: 'settings', t: 'ตั้งค่าและผู้ใช้งาน', min: 3 }
+];
+
+function renderHelp(view) {
+  setTitle('คู่มือและวิธีใช้', 'วิธีทำงานหลักในระบบ สำหรับ' + esc((ROLES[(state.user || {}).role] || {}).label || 'ผู้ใช้'));
+  const lvl = (ROLES[(state.user || {}).role] || {}).level || 1;
+  const url = /^https:\/\//.test(state.settings.manualUrl || '') ? state.settings.manualUrl : '';
+  const tasks = HELP_TASKS.filter(x => lvl >= x.min);
+  view.innerHTML = `<div class="help-page">
+    <section class="help-hero">
+      <div><h2>เริ่มจากทัวร์ 1 นาที</h2><p>พาดูเมนูหลักและปุ่มที่ใช้บ่อย ดูซ้ำได้ทุกเมื่อ</p></div>
+      <div class="toolbar">
+        <button class="btn primary" type="button" id="hp-tour">${icon('play')}เริ่มทัวร์แนะนำ</button>
+        ${url ? `<a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener">${icon('book')}เปิดคู่มือฉบับเต็ม</a>` : isAdmin() ? `<a class="btn quiet" href="#/settings?tab=general">${icon('link')}ใส่ลิงก์คู่มือฉบับเต็ม</a>` : ''}
+      </div>
+    </section>
+    <section class="panel"><div class="panel-h"><h2>หลักการ 3 ข้อ</h2></div><div class="panel-b">
+      <ol class="help-steps">
+        <li><b>ระบบแนะนำ คนตัดสินใจ</b> ทุกการอนุมัติมีชื่อผู้อนุมัติบันทึกไว้</li>
+        <li><b>"ไม่พบในทะเบียน" ไม่ได้แปลว่าไม่มีผู้ป่วย</b> ต้องสังเกตหน้างานก่อนงดจ่ายไฟทุกครั้ง</li>
+        <li><b>ข้อมูลผู้ป่วยเป็นข้อมูลส่วนบุคคล</b> ใช้เพื่องานนี้เท่านั้น ไม่ส่งต่อ ไม่ถ่ายหน้าจอไปที่อื่น</li>
+      </ol></div></section>
+    <div class="help-grid">
+      ${tasks.map(x => { const t = HELP[x.k]; return `<section class="panel help-card" id="help-${x.k}">
+        <div class="panel-h"><h2><span class="hc-ico">${icon(x.ic)}</span>${esc(x.t)}</h2><a class="btn sm quiet" href="#/${x.k}">ไปที่หน้านี้${icon('chevR')}</a></div>
+        <div class="panel-b">${helpBlockHTML(t)}</div></section>`; }).join('')}
+    </div>
+    <p class="muted" style="margin:0">ติดปัญหาที่แก้ไม่ได้ ให้จดหน้าที่ใช้ สิ่งที่กด และข้อความที่ขึ้น แล้วแจ้งผู้ดูแลระบบ</p>
+  </div>`;
+  $('#hp-tour', view).addEventListener('click', () => { location.hash = '#/dashboard'; setTimeout(() => startTour(true), 350); });
+}
+
+/* ---------- ทัวร์แนะนำ ---------- */
+function tourSteps() {
+  const lvl = (ROLES[(state.user || {}).role] || {}).level || 1;
+  const nav = (p) => ['.nav a[data-page="' + p + '"]', '.tabbar [data-page="' + p + '"]', '.tabbar [data-act="more"]'];
+  const steps = [
+    { t: 'ยินดีต้อนรับสู่ไฟฟ้าเพื่อชีวิต', d: 'ระบบช่วยตัดสินใจปิดหรือเปิดไฟบ้านที่มีผู้ป่วยใช้เครื่องมือแพทย์ ใน 3 ช่วงเวลา: ก่อนงดจ่ายไฟ ก่อนดับไฟตามแผน และเมื่อไฟดับฉุกเฉิน ทัวร์นี้ใช้เวลาประมาณ 1 นาที' },
+    { sel: nav('check'), t: 'ตรวจก่อนงดจ่ายไฟ', d: 'ใส่ CA ก่อนงดจ่ายไฟทุกครั้ง ระบบบอกทันทีว่าห้ามงด ต้องส่งหัวหน้า หรือต้องสังเกตหน้างาน' },
+    { sel: nav('outages'), t: 'ดับไฟ/จ่ายไฟคืน', d: lvl >= 2 ? 'วางแผนดับไฟให้ระบบประเมินบ้านผู้ป่วยก่อนอนุมัติ และเปิดงานไฟดับฉุกเฉินเพื่อนับถอยหลังรายบ้าน' : 'ดูแผนดับไฟ ผลประเมิน และสถานะไฟดับฉุกเฉิน' },
+    { sel: ['.quick', '.hero'], t: 'ปุ่มลัด', d: 'งานที่ทำบ่อยอยู่ตรงนี้ กดได้จากหน้าภาพรวมทันที' },
+    { sel: nav('patients'), t: 'ทะเบียนผู้ป่วย', d: 'ข้อมูลที่สำคัญที่สุดคือ CA เครื่องมือแพทย์ เบอร์โทร และวันลงทะเบียนสิทธิ์ ถ้าขาด ระบบจะแนะนำได้ไม่ครบ' },
+    { sel: nav('impact'), t: 'ผลลัพธ์และการขยายผล', d: 'ตัวเลขผลงานที่ระบบนับให้จากการใช้งานจริง พิมพ์เป็นรายงานได้' }
+  ];
+  if (lvl >= 3) steps.push({ sel: nav('import'), t: 'นำเข้า Excel และตั้งค่า', d: 'ผู้ดูแลระบบนำเข้ารายชื่อจากแบบฟอร์มสำรวจเดิม และปรับเกณฑ์การตัดสินใจได้ในหน้าตั้งค่า' });
+  steps.push({ sel: ['#help-btn'], t: 'ไม่แน่ใจ กดปุ่มนี้', d: 'ปุ่ม ? เปิดวิธีใช้ของหน้าที่เปิดอยู่ ดูทัวร์นี้อีกครั้งได้ที่เมนู "คู่มือและวิธีใช้"' });
+  return steps;
+}
+function visibleEl(sels) {
+  for (const s of sels || []) {
+    const el = $(s);
+    if (el && el.offsetParent !== null) { const r = el.getBoundingClientRect(); if (r.width > 0 && r.height > 0) return el; }
+  }
+  return null;
+}
+function tourKey() { return 'tourSeen:' + ((state.user || {}).username || ''); }
+function maybeAutoTour() {
+  if (state.tourShown || store.get('tourOff') || store.get(tourKey()) || !state.user || state.user.mustChange) return;
+  state.tourShown = true;
+  setTimeout(() => { if (state.route && state.route.page === 'dashboard' && !topOverlay()) startTour(false); }, 700);
+}
+function startTour(manual) {
+  if ($('.tour')) return;
+  const steps = tourSteps();
+  let i = 0;
+  const prevFocus = document.activeElement;
+  const root = document.createElement('div');
+  root.className = 'tour';
+  root.innerHTML = `<div class="tour-spot"></div><div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-t" tabindex="-1">
+    <div class="tour-count" id="tour-n"></div><h3 id="tour-t"></h3><p id="tour-d"></p>
+    <div class="tour-foot"><button type="button" class="btn quiet sm" data-t="skip">ข้ามทัวร์</button><span class="grow"></span>
+      <button type="button" class="btn ghost sm" data-t="prev">ย้อนกลับ</button><button type="button" class="btn primary sm" data-t="next">ถัดไป</button></div></div>`;
+  document.body.appendChild(root);
+  const spot = $('.tour-spot', root), card = $('.tour-card', root);
+  const end = () => {
+    store.set(tourKey(), 1);
+    window.removeEventListener('resize', place); window.removeEventListener('keydown', onKey, true);
+    root.remove();
+    if (prevFocus && prevFocus.focus) prevFocus.focus();
+  };
+  const place = () => {
+    const s = steps[i];
+    const el = s.sel ? visibleEl(s.sel) : null;
+    root.classList.toggle('no-target', !el);
+    $('#tour-n', root).textContent = (i + 1) + ' / ' + steps.length;
+    $('#tour-t', root).textContent = s.t;
+    $('#tour-d', root).textContent = s.d;
+    $('[data-t="prev"]', root).disabled = i === 0;
+    $('[data-t="next"]', root).textContent = i === steps.length - 1 ? 'เริ่มใช้งาน' : 'ถัดไป';
+    const vw = window.innerWidth, vh = window.innerHeight;
+    if (!el) { spot.style.cssText = ''; card.style.cssText = ''; return; }
+    el.scrollIntoView({ block: 'nearest' });
+    const r = el.getBoundingClientRect(), pad = 6;
+    spot.style.cssText = `left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px`;
+    const cw = Math.min(360, vw - 24), ch = card.offsetHeight || 190;
+    let left, top;
+    if (r.right + 16 + cw <= vw && r.width < vw / 2) { left = r.right + 16; top = Math.min(Math.max(12, r.top + r.height / 2 - ch / 2), vh - ch - 12); }
+    else if (r.bottom + 14 + ch <= vh) { left = Math.min(Math.max(12, r.left), vw - cw - 12); top = r.bottom + 14; }
+    else { left = Math.min(Math.max(12, r.left), vw - cw - 12); top = Math.max(12, r.top - ch - 14); }
+    card.style.cssText = `left:${left}px;top:${top}px;width:${cw}px`;
+  };
+  const go = (d) => { i += d; if (i < 0) i = 0; if (i >= steps.length) { end(); return; } place(); card.focus(); };
+  const onKey = (e) => {
+    if (e.key === 'Escape') { e.stopPropagation(); end(); }
+    else if (e.key === 'ArrowRight') go(1);
+    else if (e.key === 'ArrowLeft') go(-1);
+    else if (e.key === 'Tab') { const b = $$('button:not([disabled])', card); const k = b.indexOf(document.activeElement); if (e.shiftKey ? k <= 0 : k === b.length - 1) { e.preventDefault(); (e.shiftKey ? b[b.length - 1] : b[0]).focus(); } }
+  };
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-t]');
+    if (!b) return;
+    if (b.dataset.t === 'skip') end(); else go(b.dataset.t === 'next' ? 1 : -1);
+  });
+  window.addEventListener('resize', place);
+  window.addEventListener('keydown', onKey, true);
+  place(); requestAnimationFrame(place); card.focus();
 }
 
 </script>
